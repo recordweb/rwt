@@ -1,6 +1,7 @@
 <pre class='metadata'>
 Title: RecordWeb Terminology (RWT)
 Shortname: rwt
+Level: 1
 Status: CG-DRAFT
 Org: W3C
 ED: https://recordweb.github.io/rwt/
