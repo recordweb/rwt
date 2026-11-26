@@ -1,0 +1,1617 @@
+<!doctype html><html lang="en">
+ <head>
+  <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+  <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+  <title>RecordWeb Terminology (RWT)</title>
+  <meta content="CG-DRAFT" name="w3c-status">
+  <link href="https://www.w3.org/StyleSheets/TR/2021/cg-draft" rel="stylesheet">
+  <meta content="Bikeshed version e0b165ae4, updated Mon Nov 2 15:16:49 2026 -0800" name="generator">
+  <link href="https://recordweb.github.io/rwt/" rel="canonical">
+  <link href="https://www.w3.org/2008/site/images/favicon.ico" rel="icon">
+  <meta content="350bb24ae9cab9822d6f16392ff144a29e89c3d9" name="revision">
+  <meta content="dark light" name="color-scheme">
+  <link href="https://www.w3.org/StyleSheets/TR/2021/dark.css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css">
+<style>/* Boilerplate: style-autolinks */
+.css.css, .property.property, .descriptor.descriptor {
+    color: var(--a-normal-text);
+    font-size: inherit;
+    font-family: inherit;
+}
+.css::before, .property::before, .descriptor::before {
+    content: "‘";
+}
+.css::after, .property::after, .descriptor::after {
+    content: "’";
+}
+.property, .descriptor {
+    /* Don't wrap property and descriptor names */
+    white-space: nowrap;
+}
+.type { /* CSS value <type> */
+    font-style: italic;
+}
+pre .property::before, pre .property::after {
+    content: "";
+}
+[data-link-type="property"]::before,
+[data-link-type="propdesc"]::before,
+[data-link-type="descriptor"]::before,
+[data-link-type="value"]::before,
+[data-link-type="function"]::before,
+[data-link-type="at-rule"]::before,
+[data-link-type="selector"]::before,
+[data-link-type="maybe"]::before {
+    content: "‘";
+}
+[data-link-type="property"]::after,
+[data-link-type="propdesc"]::after,
+[data-link-type="descriptor"]::after,
+[data-link-type="value"]::after,
+[data-link-type="function"]::after,
+[data-link-type="at-rule"]::after,
+[data-link-type="selector"]::after,
+[data-link-type="maybe"]::after {
+    content: "’";
+}
+
+[data-link-type].production::before,
+[data-link-type].production::after,
+.prod [data-link-type]::before,
+.prod [data-link-type]::after {
+    content: "";
+}
+
+[data-link-type=element],
+[data-link-type=element-attr] {
+    font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    font-size: .9em;
+}
+[data-link-type=element]::before { content: "<" }
+[data-link-type=element]::after  { content: ">" }
+
+[data-link-type=biblio] {
+    white-space: pre;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --selflink-text: black;
+        --selflink-bg: silver;
+        --selflink-hover-text: white;
+    }
+}
+</style>
+<style>/* Boilerplate: style-colors */
+/* Any --*-text not paired with a --*-bg is assumed to have a transparent bg */
+:root {
+    color-scheme: light dark;
+
+    --text: black;
+    --bg: white;
+
+    --unofficial-watermark: url(https://www.w3.org/StyleSheets/TR/2016/logos/UD-watermark);
+
+    --logo-bg: #1a5e9a;
+    --logo-active-bg: #c00;
+    --logo-text: white;
+
+    --tocnav-normal-text: #707070;
+    --tocnav-normal-bg: var(--bg);
+    --tocnav-hover-text: var(--tocnav-normal-text);
+    --tocnav-hover-bg: #f8f8f8;
+    --tocnav-active-text: #c00;
+    --tocnav-active-bg: var(--tocnav-normal-bg);
+
+    --tocsidebar-text: var(--text);
+    --tocsidebar-bg: #f7f8f9;
+    --tocsidebar-shadow: rgba(0,0,0,.1);
+    --tocsidebar-heading-text: hsla(203,20%,40%,.7);
+
+    --toclink-text: var(--text);
+    --toclink-underline: #3980b5;
+    --toclink-visited-text: var(--toclink-text);
+    --toclink-visited-underline: #054572;
+
+    --heading-text: #005a9c;
+
+    --hr-text: var(--text);
+
+    --algo-border: #def;
+
+    --del-text: red;
+    --del-bg: transparent;
+    --ins-text: #080;
+    --ins-bg: transparent;
+
+    --a-normal-text: #034575;
+    --a-normal-underline: #bbb;
+    --a-visited-text: var(--a-normal-text);
+    --a-visited-underline: #707070;
+    --a-hover-bg: rgba(75%, 75%, 75%, .25);
+    --a-active-text: #c00;
+    --a-active-underline: #c00;
+
+    --blockquote-border: silver;
+    --blockquote-bg: transparent;
+    --blockquote-text: currentcolor;
+
+    --issue-border: #e05252;
+    --issue-bg: #fbe9e9;
+    --issue-text: var(--text);
+    --issueheading-text: #831616;
+
+    --example-border: #e0cb52;
+    --example-bg: #fcfaee;
+    --example-text: var(--text);
+    --exampleheading-text: #574b0f;
+
+    --note-border: #52e052;
+    --note-bg: #e9fbe9;
+    --note-text: var(--text);
+    --noteheading-text: hsl(120, 70%, 30%);
+    --notesummary-underline: silver;
+
+    --assertion-border: #aaa;
+    --assertion-bg: #eee;
+    --assertion-text: black;
+
+    --advisement-border: orange;
+    --advisement-bg: #fec;
+    --advisement-text: var(--text);
+    --advisementheading-text: #b35f00;
+
+    --warning-border: red;
+    --warning-bg: hsla(40,100%,50%,0.95);
+    --warning-text: var(--text);
+
+    --amendment-border: #330099;
+    --amendment-bg: #F5F0FF;
+    --amendment-text: var(--text);
+    --amendmentheading-text: #220066;
+
+    --def-border: #8ccbf2;
+    --def-bg: #def;
+    --def-text: var(--text);
+    --defrow-border: #bbd7e9;
+
+    --datacell-border: silver;
+
+    --indexinfo-text: #707070;
+
+    --indextable-hover-text: black;
+    --indextable-hover-bg: #f7f8f9;
+
+    --outdatedspec-bg: rgba(0, 0, 0, .5);
+    --outdatedspec-text: black;
+    --outdated-bg: maroon;
+    --outdated-text: white;
+    --outdated-shadow: red;
+
+    --editedrec-bg: darkorange;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text: #ddd;
+        --bg: black;
+
+        --unofficial-watermark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cg fill='%23100808' transform='translate(200 200) rotate(-45) translate(-200 -200)' stroke='%23100808' stroke-width='3'%3E%3Ctext x='50%25' y='220' style='font: bold 70px sans-serif; text-anchor: middle; letter-spacing: 6px;'%3EUNOFFICIAL%3C/text%3E%3Ctext x='50%25' y='305' style='font: bold 70px sans-serif; text-anchor: middle; letter-spacing: 6px;'%3EDRAFT%3C/text%3E%3C/g%3E%3C/svg%3E");
+
+        --logo-bg: #1a5e9a;
+        --logo-active-bg: #c00;
+        --logo-text: white;
+
+        --tocnav-normal-text: #999;
+        --tocnav-normal-bg: var(--bg);
+        --tocnav-hover-text: var(--tocnav-normal-text);
+        --tocnav-hover-bg: #080808;
+        --tocnav-active-text: #f44;
+        --tocnav-active-bg: var(--tocnav-normal-bg);
+
+        --tocsidebar-text: var(--text);
+        --tocsidebar-bg: #080808;
+        --tocsidebar-shadow: rgba(255,255,255,.1);
+        --tocsidebar-heading-text: hsla(203,20%,40%,.7);
+
+        --toclink-text: var(--text);
+        --toclink-underline: #6af;
+        --toclink-visited-text: var(--toclink-text);
+        --toclink-visited-underline: #054572;
+
+        --heading-text: #8af;
+
+        --hr-text: var(--text);
+
+        --algo-border: #456;
+
+        --del-text: #f44;
+        --del-bg: transparent;
+        --ins-text: #4a4;
+        --ins-bg: transparent;
+
+        --a-normal-text: #6af;
+        --a-normal-underline: #555;
+        --a-visited-text: var(--a-normal-text);
+        --a-visited-underline: var(--a-normal-underline);
+        --a-hover-bg: rgba(25%, 25%, 25%, .2);
+        --a-active-text: #f44;
+        --a-active-underline: var(--a-active-text);
+
+        --borderedblock-bg: rgba(255, 255, 255, .05);
+
+        --blockquote-border: silver;
+        --blockquote-bg: var(--borderedblock-bg);
+        --blockquote-text: currentcolor;
+
+        --issue-border: #e05252;
+        --issue-bg: var(--borderedblock-bg);
+        --issue-text: var(--text);
+        --issueheading-text: hsl(0deg, 70%, 70%);
+
+        --example-border: hsl(50deg, 90%, 60%);
+        --example-bg: var(--borderedblock-bg);
+        --example-text: var(--text);
+        --exampleheading-text: hsl(50deg, 70%, 70%);
+
+        --note-border: hsl(120deg, 100%, 35%);
+        --note-bg: var(--borderedblock-bg);
+        --note-text: var(--text);
+        --noteheading-text: hsl(120, 70%, 70%);
+        --notesummary-underline: silver;
+
+        --assertion-border: #444;
+        --assertion-bg: var(--borderedblock-bg);
+        --assertion-text: var(--text);
+
+        --advisement-border: orange;
+        --advisement-bg: #222218;
+        --advisement-text: var(--text);
+        --advisementheading-text: #f84;
+
+        --warning-border: red;
+        --warning-bg: hsla(40,100%,20%,0.95);
+        --warning-text: var(--text);
+
+        --amendment-border: #330099;
+        --amendment-bg: #080010;
+        --amendment-text: var(--text);
+        --amendmentheading-text: #cc00ff;
+
+        --def-border: #8ccbf2;
+        --def-bg: #080818;
+        --def-text: var(--text);
+        --defrow-border: #136;
+
+        --datacell-border: silver;
+
+        --indexinfo-text: #aaa;
+
+        --indextable-hover-text: var(--text);
+        --indextable-hover-bg: #181818;
+
+        --outdatedspec-bg: rgba(255, 255, 255, .5);
+        --outdatedspec-text: black;
+        --outdated-bg: maroon;
+        --outdated-text: white;
+        --outdated-shadow: red;
+
+        --editedrec-bg: darkorange;
+    }
+    /* In case a transparent-bg image doesn't expect to be on a dark bg,
+       which is quite common in practice... */
+    img { background: white; }
+}
+</style>
+<style>/* Boilerplate: style-counters */
+body {
+    counter-reset: example figure issue table;
+}
+.issue {
+    counter-increment: issue;
+}
+.issue:not(.no-marker)::before {
+    content: "Issue " counter(issue);
+}
+
+.example {
+    counter-increment: example;
+}
+.example:not(.no-marker)::before {
+    content: "Example " counter(example);
+}
+.invalid.example:not(.no-marker)::before,
+.illegal.example:not(.no-marker)::before {
+    content: "Invalid Example " counter(example);
+}
+
+figcaption {
+    counter-increment: figure;
+}
+figcaption:not(.no-marker)::before {
+    content: "Figure " counter(figure) " ";
+}
+
+figure.table figcaption {
+    counter-increment: table;
+}
+figure.table figcaption:not(.no-marker)::before {
+    content: "Table " counter(table) " ";
+}
+</style>
+<style>/* Boilerplate: style-dfn-panel */
+:root {
+    --dfnpanel-bg: #ddd;
+    --dfnpanel-text: var(--text);
+    --dfnpanel-target-bg: #ffc;
+    --dfnpanel-target-outline: orange;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --dfnpanel-bg: #222;
+        --dfnpanel-text: var(--text);
+        --dfnpanel-target-bg: #333;
+        --dfnpanel-target-outline: silver;
+    }
+}
+.dfn-panel {
+    position: absolute;
+    z-index: 35;
+    width: 20em;
+    width: 300px;
+    height: auto;
+    max-height: 500px;
+    overflow: auto;
+    margin: 0;
+    padding: 0.5em 0.75em;
+    font: small Helvetica Neue, sans-serif, Droid Sans Fallback;
+    background: var(--dfnpanel-bg);
+    color: var(--dfnpanel-text);
+    border: outset 0.2em;
+    white-space: normal; /* in case it's moved into a pre */
+    inset: auto;
+    position-area: bottom span-right;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+}
+.dfn-panel * { margin: 0; padding: 0; text-indent: 0; }
+.dfn-panel > b { display: block; }
+.dfn-panel a { color: var(--dfnpanel-text); }
+.dfn-panel a:not(:hover) { text-decoration: none !important; border-bottom: none !important; }
+.dfn-panel a:focus {
+    outline: 5px auto Highlight;
+    outline: 5px auto -webkit-focus-ring-color;
+}
+.dfn-panel > b + b { margin-top: 0.25em; }
+.dfn-panel ul { padding: 0 0 0 1em; list-style: none; }
+.dfn-panel li a {
+    max-width: calc(300px - 1.5em - 1em);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dfn-panel.activated {
+    display: inline-block;
+    position: fixed;
+    position-area: none;
+    top: auto;
+    right: auto;
+    left: 8px;
+    bottom: 2em;
+    margin: 0 auto;
+    max-width: calc(100vw - 1.5em - .4em - .5em);
+    max-height: 30vh;
+    transition: left 1s ease-out, bottom 1s ease-out;
+}
+
+.dfn-panel .link-item:hover {
+    text-decoration: underline;
+}
+.dfn-panel .link-item .copy-icon {
+    opacity: 0;
+}
+.dfn-panel .link-item:hover .copy-icon,
+.dfn-panel .link-item .copy-icon:focus {
+    opacity: 1;
+}
+
+.dfn-panel .copy-icon {
+    display: inline-block;
+    margin-right: 0.5em;
+    width: 0.85em;
+    height: 1em;
+    border-radius: 3px;
+    background-color: #ccc;
+    cursor: pointer;
+}
+
+.dfn-panel .copy-icon .icon {
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.dfn-panel .copy-icon .icon::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 1px solid black;
+    background-color: #ccc;
+    opacity: 0.25;
+    transform: translate(3px, -3px);
+}
+
+.dfn-panel .copy-icon:active .icon::before {
+    opacity: 1;
+}
+
+.dfn-paneled { cursor: help; }
+.dfn-paneled > .dfn-panelbutton { all: unset; }
+
+.highlighted {
+    animation: target-fade 3s;
+}
+
+@keyframes target-fade {
+    from {
+        background-color: var(--dfnpanel-target-bg);
+        outline: 5px solid var(--dfnpanel-target-outline);
+    }
+    to {
+        color: var(--a-normal-text);
+        background-color: transparent;
+        outline: transparent;
+    }
+}
+</style>
+<style>/* Boilerplate: style-issues */
+a[href].issue-return {
+    float: right;
+    float: inline-end;
+    color: var(--issueheading-text);
+    font-weight: bold;
+    text-decoration: none;
+}
+</style>
+<style>/* Boilerplate: style-md-lists */
+/* This is a weird hack for me not yet following the commonmark spec
+   regarding paragraph and lists. */
+[data-md] > :first-child {
+    margin-top: 0;
+}
+[data-md] > :last-child {
+    margin-bottom: 0;
+}
+</style>
+<style>/* Boilerplate: style-ref-hints */
+:root {
+    --ref-hint-bg: #ddd;
+    --ref-hint-text: var(--text);
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ref-hint-bg: #222;
+        --ref-hint-text: var(--text);
+    }
+}
+
+.ref-hint {
+    display: inline-block;
+    position: absolute;
+    z-index: 35;
+    width: 20em;
+    width: 300px;
+    height: auto;
+    max-height: 500px;
+    overflow: auto;
+    padding: 0.5em 0.5em;
+    font: small Helvetica Neue, sans-serif, Droid Sans Fallback;
+    background: var(--ref-hint-bg);
+    color: var(--ref-hint-text);
+    border: outset 0.2em;
+    white-space: normal; /* in case it's moved into a pre */
+}
+
+.ref-hint * { margin: 0; padding: 0; text-indent: 0; }
+
+.ref-hint ul { padding: 0 0 0 1em; list-style: none; }
+</style>
+<style>/* Boilerplate: style-selflinks */
+:root {
+    --selflink-text: white;
+    --selflink-bg: gray;
+    --selflink-hover-text: black;
+}
+.heading, .issue, .note, .example, li, dt {
+    position: relative;
+}
+a.self-link {
+    position: absolute;
+    top: 0;
+    left: calc(-1 * (3.5rem - 26px));
+    width: calc(3.5rem - 26px);
+    height: 2em;
+    text-align: center;
+    border: none;
+    transition: opacity .2s;
+    opacity: .5;
+}
+a.self-link:hover {
+    opacity: 1;
+}
+.heading > a.self-link {
+    font-size: 83%;
+}
+.example > a.self-link,
+.note > a.self-link,
+.issue > a.self-link {
+    /* These blocks are overflow:auto, so positioning outside
+       doesn't work. */
+    left: auto;
+    right: 0;
+}
+li > a.self-link {
+    left: calc(-1 * (3.5rem - 26px) - 2em);
+}
+dfn > a.self-link {
+    top: auto;
+    left: auto;
+    opacity: 0;
+    width: 1.5em;
+    height: 1.5em;
+    background: var(--selflink-bg);
+    color: var(--selflink-text);
+    font-style: normal;
+    transition: opacity .2s, background-color .2s, color .2s;
+}
+dfn:hover > a.self-link {
+    opacity: 1;
+}
+dfn > a.self-link:hover {
+    color: var(--selflink-hover-text);
+}
+
+a.self-link::before            { content: "¶"; }
+.heading > a.self-link::before { content: "§"; }
+dfn > a.self-link::before      { content: "#"; }
+</style>
+ <body class="h-entry">
+  <div class="head">
+   <p data-fill-with="logo"><a class="logo" href="https://www.w3.org/">
+    <img alt="W3C" height="48" src="https://www.w3.org/StyleSheets/TR/2021/logos/W3C" width="72">
+</a>
+</p>
+   <h1 class="no-ref p-name" id="title">RecordWeb Terminology (RWT)</h1>
+   <p id="w3c-state"><a href="https://www.w3.org/standards/types/#CG-DRAFT">Draft Community Group Report</a>,
+    <time class="dt-updated" datetime="2026-11-26">26 November 2026</time></p>
+   <details open>
+    <summary>More details about this document</summary>
+    <div data-fill-with="spec-metadata">
+     <dl>
+      <dt>This version:
+      <dd><a class="u-url" href="https://recordweb.github.io/rwt/">https://recordweb.github.io/rwt/</a>
+      <dt>Version History:
+      <dd><a href="https://github.com/recordweb/rwt/commits/main/index.bs">https://github.com/recordweb/rwt/commits/main/index.bs</a>
+      <dt>Issue Tracking:
+      <dd><a href="https://github.com/recordweb/rwt/issues/">GitHub</a>
+      <dt class="editor">Editor:
+      <dd class="editor h-card p-author vcard"><a class="email fn p-name u-email" href="mailto:nik@triebwerkstatt.ch">Nik Jenzer</a>
+      <dt>Version:
+      <dd>0.0.1
+     </dl>
+    </div>
+   </details>
+   <div data-fill-with="warning"></div>
+   <p class="copyright" data-fill-with="copyright"><a href="https://www.w3.org/policies/#copyright">Copyright</a> © 2026 <a href="https://www.w3.org/">World Wide Web Consortium</a>. <abbr title="World Wide Web Consortium">W3C</abbr><sup>®</sup> <a href="https://www.w3.org/policies/#Legal_Disclaimer">liability</a>, <a href="https://www.w3.org/policies/#W3C_Trademarks">trademark</a> and <a href="https://www.w3.org/copyright/software-license/" rel="license" title="W3C Software and Document License">permissive document license</a> rules apply.
+</p>
+   <hr title="Separator for header">
+  </div>
+  <div class="p-summary" data-fill-with="abstract">
+   <h2 class="heading no-num no-ref no-toc settled" id="abstract"><span class="content">Abstract</span></h2>
+   <p>RWT defines the terms used across RecordWeb reports. It provides one place where a term is defined, so that RWP, RWC and further reports refer to the same definition instead of repeating it.</p>
+  </div>
+  <h2 class="heading no-num no-ref no-toc settled" id="sotd"><span class="content">Status of this document</span></h2>
+  <div data-fill-with="status">
+   <p></p>
+  </div>
+  <div data-fill-with="at-risk"></div>
+  <nav data-fill-with="table-of-contents" id="toc">
+   <h2 class="no-num no-ref no-toc" id="contents">Table of Contents</h2>
+   <ol class="toc">
+    <li>
+     <a href="#intro"><span class="secno">1</span> <span class="content">Introduction</span></a>
+     <ol class="toc">
+      <li><a href="#status-of-definitions"><span class="secno">1.1</span> <span class="content">Status of definitions</span></a>
+      <li><a href="#role-and-function"><span class="secno">1.2</span> <span class="content">Role and function</span></a>
+     </ol>
+    <li>
+     <a href="#record-terms"><span class="secno">2</span> <span class="content">Record terms</span></a>
+     <ol class="toc">
+      <li><a href="#record"><span class="secno">2.1</span> <span class="content">Record</span></a>
+      <li><a href="#record-id"><span class="secno">2.2</span> <span class="content">recordId</span></a>
+      <li><a href="#namespace"><span class="secno">2.3</span> <span class="content">Namespace</span></a>
+     </ol>
+    <li>
+     <a href="#resolution"><span class="secno">3</span> <span class="content">Resolution and provision</span></a>
+     <ol class="toc">
+      <li><a href="#namespace-resolution-section"><span class="secno">3.1</span> <span class="content">Namespace resolution</span></a>
+      <li><a href="#did-resolution-section"><span class="secno">3.2</span> <span class="content">DID resolution</span></a>
+     </ol>
+    <li>
+     <a href="#roles"><span class="secno">4</span> <span class="content">Roles</span></a>
+     <ol class="toc">
+      <li><a href="#producer"><span class="secno">4.1</span> <span class="content">Producer</span></a>
+      <li><a href="#custodian"><span class="secno">4.2</span> <span class="content">Custodian</span></a>
+      <li><a href="#consumer"><span class="secno">4.3</span> <span class="content">Consumer</span></a>
+      <li><a href="#source-adapter"><span class="secno">4.4</span> <span class="content">Source adapter</span></a>
+      <li><a href="#attester"><span class="secno">4.5</span> <span class="content">Attester</span></a>
+      <li><a href="#verifier"><span class="secno">4.6</span> <span class="content">Verifier</span></a>
+     </ol>
+    <li><a href="#translations"><span class="secno">5</span> <span class="content">Translations</span></a>
+    <li><a href="#skos"><span class="secno">6</span> <span class="content">Machine-readable representation</span></a>
+    <li>
+     <a href="#w3c-conformance"><span class="secno"></span> <span class="content">Conformance</span></a>
+     <ol class="toc">
+      <li><a href="#w3c-conventions"><span class="secno"></span> <span class="content">Document conventions</span></a>
+     </ol>
+    <li>
+     <a href="#index"><span class="secno"></span> <span class="content">Index</span></a>
+     <ol class="toc">
+      <li><a href="#index-defined-here"><span class="secno"></span> <span class="content">Terms defined by this specification</span></a>
+     </ol>
+    <li>
+     <a href="#references"><span class="secno"></span> <span class="content">References</span></a>
+     <ol class="toc">
+      <li><a href="#normative"><span class="secno"></span> <span class="content">Normative References</span></a>
+     </ol>
+   </ol>
+  </nav>
+  <main>
+   <div class="copyright">
+    <p>Copyright © 2026 the Contributors to the RecordWeb Terminology (RWT), published by the <a href="https://www.w3.org/community/recordweb/">RecordWeb Community Group</a> under the <a href="https://www.w3.org/community/about/process/cla/">W3C Community Contributor License Agreement (CLA)</a>. A human-readable <a href="https://www.w3.org/community/about/process/cla-deed/">summary</a> is available.</p>
+   </div>
+   <h2 class="heading settled" data-level="1" id="intro"><span class="secno">1. </span><span class="content">Introduction</span><a class="self-link" href="#intro"></a></h2>
+   <p>This report is the terminology of RecordWeb. It defines terms that are used in more than one RecordWeb report, for example in the RecordWeb Protocol (RWP) and the RecordWeb Concept (RWC).</p>
+   <h3 class="heading settled" data-level="1.1" id="status-of-definitions"><span class="secno">1.1. </span><span class="content">Status of definitions</span><a class="self-link" href="#status-of-definitions"></a></h3>
+   <ul>
+    <li data-md>
+     <p>A definition in this report fixes the meaning of a term.</p>
+    <li data-md>
+     <p>Requirements that use a term, expressed with RFC 2119 keywords, remain in the report that needs them, for example in RWP.</p>
+    <li data-md>
+     <p>The English text is normative for the meaning of a term. Translations are informative (see <a href="#translations">§ 5 Translations</a>).</p>
+    <li data-md>
+     <p>The terms are also published as a machine-readable SKOS concept scheme (see <a href="#skos">§ 6 Machine-readable representation</a>).</p>
+   </ul>
+   <h3 class="heading settled" data-level="1.2" id="role-and-function"><span class="secno">1.2. </span><span class="content">Role and function</span><a class="self-link" href="#role-and-function"></a></h3>
+   <p>This report distinguishes two kinds of terms:</p>
+   <ul>
+    <li data-md>
+     <p>A <a data-link-type="dfn" href="#role" id="ref-for-role">role</a> is a responsibility of an implementation, for example <a data-link-type="dfn" href="#custodian①" id="ref-for-custodian①">custodian</a> or <a data-link-type="dfn" href="#did-provider" id="ref-for-did-provider">DID provider</a>.</p>
+    <li data-md>
+     <p>A function is an operation that a component performs, for example <a data-link-type="dfn" href="#did-resolution" id="ref-for-did-resolution">DID resolution</a>. A function is not a role.</p>
+   </ul>
+   <p>The term <em>provider</em> is used for the role that provides something. The term <em>resolver</em> is used for the component that performs the corresponding resolution. This applies to namespaces and to DIDs.</p>
+   <table class="data">
+    <thead>
+     <tr>
+      <th>Subject
+      <th>Role (provides)
+      <th>Function (resolves)
+  
+    <tbody>
+     <tr>
+      <td>Namespace
+      <td><a data-link-type="dfn" href="#namespace-provider" id="ref-for-namespace-provider">namespace provider</a>
+      <td><a data-link-type="dfn" href="#namespace-resolution" id="ref-for-namespace-resolution">namespace resolution</a> by a <a data-link-type="dfn" href="#namespace-resolver" id="ref-for-namespace-resolver">namespace resolver</a>
+    
+     <tr>
+      <td>DID
+      <td><a data-link-type="dfn" href="#did-provider" id="ref-for-did-provider①">DID provider</a>
+      <td><a data-link-type="dfn" href="#did-resolution" id="ref-for-did-resolution①">DID resolution</a> by a <a data-link-type="dfn" href="#did-resolver" id="ref-for-did-resolver">DID resolver</a>
+
+   </table>
+   <h2 class="heading settled" data-level="2" id="record-terms"><span class="secno">2. </span><span class="content">Record terms</span><a class="self-link" href="#record-terms"></a></h2>
+   <h3 class="heading settled" data-level="2.1" id="record"><span class="secno">2.1. </span><span class="content">Record</span><a class="self-link" href="#record"></a></h3>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="record①">Record</dfn>: information in the sense of ISO 15489 that consists of exactly four components: identity (the DID of the Record), metadata, payload (the versions of the Record and their content) and integrity (the <code>recordHash</code>).</p>
+   <h3 class="heading settled" data-level="2.2" id="record-id"><span class="secno">2.2. </span><span class="content">recordId</span><a class="self-link" href="#record-id"></a></h3>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export data-lt="recordId|record ID" id="record-id①">recordId</dfn>: the component of an RWP DID that identifies a <a data-link-type="dfn" href="#record①" id="ref-for-record①">Record</a> within its <a data-link-type="dfn" href="#namespace①" id="ref-for-namespace①">namespace</a>. A recordId is unique within its namespace and is never reused.</p>
+   <p class="note" role="note"><span class="marker">Note:</span> A recordId carries no routing semantics. The Record type, the owner or any other property of a Record is not derived from the recordId.</p>
+   <h3 class="heading settled" data-level="2.3" id="namespace"><span class="secno">2.3. </span><span class="content">Namespace</span><a class="self-link" href="#namespace"></a></h3>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="namespace①">namespace</dfn>: the component of an RWP DID that identifies the scope in which a <a data-link-type="dfn" href="#record-id①" id="ref-for-record-id①">recordId</a> is unique and in which the DID is resolved.</p>
+   <p>A namespace is either globally resolvable or locally scoped. A globally resolvable namespace is an opaque UUID version 4. It carries no organisational, geographical or routing meaning.</p>
+   <h2 class="heading settled" data-level="3" id="resolution"><span class="secno">3. </span><span class="content">Resolution and provision</span><a class="self-link" href="#resolution"></a></h2>
+   <h3 class="heading settled" data-level="3.1" id="namespace-resolution-section"><span class="secno">3.1. </span><span class="content">Namespace resolution</span><a class="self-link" href="#namespace-resolution-section"></a></h3>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="namespace-resolution">namespace resolution</dfn>: the function of determining, for a <a data-link-type="dfn" href="#namespace①" id="ref-for-namespace①①">namespace</a>, the <a data-link-type="dfn" href="#did-provider" id="ref-for-did-provider②">DID provider</a> that is responsible for it.</p>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="namespace-resolver">namespace resolver</dfn>: a component that performs <a data-link-type="dfn" href="#namespace-resolution" id="ref-for-namespace-resolution①">namespace resolution</a>.</p>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="namespace-provider">namespace provider</dfn>: a <a data-link-type="dfn" href="#role" id="ref-for-role①">role</a> that provides, for a globally resolvable <a data-link-type="dfn" href="#namespace①" id="ref-for-namespace①②">namespace</a>, the information needed for <a data-link-type="dfn" href="#namespace-resolution" id="ref-for-namespace-resolution②">namespace resolution</a>. A namespace provider does not provide DID documents or Records.</p>
+   <h3 class="heading settled" data-level="3.2" id="did-resolution-section"><span class="secno">3.2. </span><span class="content">DID resolution</span><a class="self-link" href="#did-resolution-section"></a></h3>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="did-resolution">DID resolution</dfn>: the function of obtaining the DID document for a DID, as defined in W3C DID Core.</p>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="did-resolver">DID resolver</dfn>: a component that takes a DID as input and returns the DID document. A DID resolver is not an RWP <a data-link-type="dfn" href="#role" id="ref-for-role②">role</a>.</p>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="did-provider">DID provider</dfn>: a <a data-link-type="dfn" href="#role" id="ref-for-role③">role</a> that serves the DID documents of a <a data-link-type="dfn" href="#namespace①" id="ref-for-namespace①③">namespace</a> and retains every DID document version for as long as the DID is resolvable.</p>
+   <p class="note" role="note"><span class="marker">Note:</span> A <a data-link-type="dfn" href="#custodian①" id="ref-for-custodian①①">custodian</a> makes Records retrievable. RWT therefore defines no separate role for providing Records.</p>
+   <h2 class="heading settled" data-level="4" id="roles"><span class="secno">4. </span><span class="content">Roles</span><a class="self-link" href="#roles"></a></h2>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="role">role</dfn>: a responsibility of an implementation. An implementation may perform more than one role. A role does not imply that an implementation fulfils requirements outside its claimed profiles, roles or exercised capabilities.</p>
+   <h3 class="heading settled" data-level="4.1" id="producer"><span class="secno">4.1. </span><span class="content">Producer</span><a class="self-link" href="#producer"></a></h3>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="producer①">producer</dfn>: a <a data-link-type="dfn" href="#role" id="ref-for-role④">role</a> that creates a new <a data-link-type="dfn" href="#record①" id="ref-for-record①①">Record</a> or a new version of a Record, including its finalisation where applicable.</p>
+   <h3 class="heading settled" data-level="4.2" id="custodian"><span class="secno">4.2. </span><span class="content">Custodian</span><a class="self-link" href="#custodian"></a></h3>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="custodian①">custodian</dfn>: a <a data-link-type="dfn" href="#role" id="ref-for-role⑤">role</a> that retains and manages Records or versions and makes them retrievable.</p>
+   <h3 class="heading settled" data-level="4.3" id="consumer"><span class="secno">4.3. </span><span class="content">Consumer</span><a class="self-link" href="#consumer"></a></h3>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="consumer①">consumer</dfn>: a <a data-link-type="dfn" href="#role" id="ref-for-role⑥">role</a> that uses Records created or managed by another implementation. A consumer retrieves Records and may validate them.</p>
+   <h3 class="heading settled" data-level="4.4" id="source-adapter"><span class="secno">4.4. </span><span class="content">Source adapter</span><a class="self-link" href="#source-adapter"></a></h3>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export data-lt="source-adapter|source adapter" id="source-adapter①">source adapter</dfn>: a <a data-link-type="dfn" href="#role" id="ref-for-role⑦">role</a> that obtains, normalises and exposes source-provenance information from a non-RWP source system.</p>
+   <h3 class="heading settled" data-level="4.5" id="attester"><span class="secno">4.5. </span><span class="content">Attester</span><a class="self-link" href="#attester"></a></h3>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="attester①">attester</dfn>: a <a data-link-type="dfn" href="#role" id="ref-for-role⑧">role</a> that creates and finalises a ConformanceRecord concerning an implementation assessment.</p>
+   <h3 class="heading settled" data-level="4.6" id="verifier"><span class="secno">4.6. </span><span class="content">Verifier</span><a class="self-link" href="#verifier"></a></h3>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="verifier①">verifier</dfn>: a <a data-link-type="dfn" href="#role" id="ref-for-role⑨">role</a> that verifies a <a data-link-type="dfn" href="#record①" id="ref-for-record①②">Record</a>, a version, a content or a DID document. A verifier may be independent of the <a data-link-type="dfn" href="#consumer①" id="ref-for-consumer①">consumer</a> of the Record, for example an external auditor that issues a certificate about the result.</p>
+   <h2 class="heading settled" data-level="5" id="translations"><span class="secno">5. </span><span class="content">Translations</span><a class="self-link" href="#translations"></a></h2>
+   <p>This section is informative. The German terms are proposals. English is the normative language.</p>
+   <table class="data">
+    <thead>
+     <tr>
+      <th>English
+      <th>Deutsch
+  
+    <tbody>
+     <tr>
+      <td>Record
+      <td>Record
+    
+     <tr>
+      <td>recordId
+      <td>recordId
+    
+     <tr>
+      <td>namespace
+      <td>Namensraum (alternativ: Namespace)
+    
+     <tr>
+      <td>namespace resolution
+      <td>Namensraum-Auflösung
+    
+     <tr>
+      <td>namespace resolver
+      <td>Namensraum-Resolver
+    
+     <tr>
+      <td>namespace provider
+      <td>Namensraum-Provider
+    
+     <tr>
+      <td>DID resolution
+      <td>DID-Auflösung
+    
+     <tr>
+      <td>DID resolver
+      <td>DID-Resolver
+    
+     <tr>
+      <td>DID provider
+      <td>DID-Provider
+    
+     <tr>
+      <td>role
+      <td>Rolle
+    
+     <tr>
+      <td>producer
+      <td>Erzeuger
+    
+     <tr>
+      <td>custodian
+      <td>Verwahrer
+    
+     <tr>
+      <td>consumer
+      <td>Nutzer
+    
+     <tr>
+      <td>source adapter
+      <td>Quelladapter
+    
+     <tr>
+      <td>attester
+      <td>Bestätigende Stelle
+    
+     <tr>
+      <td>verifier
+      <td>Prüfer
+
+   </table>
+   <h2 class="heading settled" data-level="6" id="skos"><span class="secno">6. </span><span class="content">Machine-readable representation</span><a class="self-link" href="#skos"></a></h2>
+   <p>This section is informative. The terms of this report are also published as a SKOS concept scheme. Concept IRIs use the prefix <code>rwt:</code>. The RecordWeb ontology uses the prefix <code>rwo:</code>. The IRI of the concept scheme is to be defined.</p>
+  </main>
+  <div data-fill-with="conformance">
+   <h2 class="heading no-num no-ref settled" id="w3c-conformance"><span class="content">Conformance</span><a class="self-link" href="#w3c-conformance"></a></h2>
+   <h3 class="heading no-num no-ref settled" id="w3c-conventions"><span class="content">Document conventions</span><a class="self-link" href="#w3c-conventions"></a></h3>
+   <p>Conformance requirements are expressed
+    with a combination of descriptive assertions
+    and RFC 2119 terminology.
+    The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “MAY”, and “OPTIONAL”
+    in the normative parts of this document
+    are to be interpreted as described in RFC 2119.
+    However, for readability,
+    these words do not appear in all uppercase letters in this specification.
+
+    </p>
+   <p>All of the text of this specification is normative
+    except sections explicitly marked as non-normative, examples, and notes. <a data-link-type="biblio" href="#biblio-rfc2119" title="Key words for use in RFCs to Indicate Requirement Levels">[RFC2119]</a>
+
+    </p>
+   <p>Examples in this specification are introduced with the words “for example”
+    or are set apart from the normative text
+    with <code>class="example"</code>,
+    like this:
+
+    </p>
+   <div class="example" id="w3c-example">
+    <a class="self-link" href="#w3c-example"></a>
+        
+    <p>This is an example of an informative example.
+    </p>
+   </div>
+   <p>Informative notes begin with the word “Note”
+    and are set apart from the normative text
+    with <code>class="note"</code>,
+    like this:
+
+    </p>
+   <p class="note" role="note">Note, this is an informative note.</p>
+  </div>
+  <script src="https://www.w3.org/scripts/TR/2021/fixup.js"></script>
+  <h2 class="heading no-num no-ref settled" id="index"><span class="content">Index</span><a class="self-link" href="#index"></a></h2>
+  <h3 class="heading no-num no-ref settled" id="index-defined-here"><span class="content">Terms defined by this specification</span><a class="self-link" href="#index-defined-here"></a></h3>
+  <ul class="index">
+   <li><a href="#attester①">attester</a><span>, in § 4.5</span>
+   <li><a href="#consumer①">consumer</a><span>, in § 4.3</span>
+   <li><a href="#custodian①">custodian</a><span>, in § 4.2</span>
+   <li><a href="#did-provider">DID provider</a><span>, in § 3.2</span>
+   <li><a href="#did-resolution">DID resolution</a><span>, in § 3.2</span>
+   <li><a href="#did-resolver">DID resolver</a><span>, in § 3.2</span>
+   <li><a href="#namespace①">namespace</a><span>, in § 2.3</span>
+   <li><a href="#namespace-provider">namespace provider</a><span>, in § 3.1</span>
+   <li><a href="#namespace-resolution">namespace resolution</a><span>, in § 3.1</span>
+   <li><a href="#namespace-resolver">namespace resolver</a><span>, in § 3.1</span>
+   <li><a href="#producer①">producer</a><span>, in § 4.1</span>
+   <li><a href="#record①">Record</a><span>, in § 2.1</span>
+   <li><a href="#record-id①">record ID</a><span>, in § 2.2</span>
+   <li><a href="#record-id①">recordId</a><span>, in § 2.2</span>
+   <li><a href="#role">role</a><span>, in § 4</span>
+   <li><a href="#source-adapter①">source adapter</a><span>, in § 4.4</span>
+   <li><a href="#source-adapter①">source-adapter</a><span>, in § 4.4</span>
+   <li><a href="#verifier①">verifier</a><span>, in § 4.6</span>
+  </ul>
+  <h2 class="heading no-num no-ref settled" id="references"><span class="content">References</span><a class="self-link" href="#references"></a></h2>
+  <h3 class="heading no-num no-ref settled" id="normative"><span class="content">Normative References</span><a class="self-link" href="#normative"></a></h3>
+  <dl>
+   <dt id="biblio-rfc2119">[RFC2119]
+   <dd>S. Bradner. <a href="https://datatracker.ietf.org/doc/html/rfc2119"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. March 1997. Best Current Practice. URL: <a href="https://datatracker.ietf.org/doc/html/rfc2119">https://datatracker.ietf.org/doc/html/rfc2119</a>
+  </dl>
+<script>/* Boilerplate: script-dom-helper */
+"use strict";
+function query(sel) { return document.querySelector(sel); }
+
+function queryAll(sel) { return [...document.querySelectorAll(sel)]; }
+
+function iter(obj) {
+	if(!obj) return [];
+	var it = obj[Symbol.iterator];
+	if(it) return it;
+	return Object.entries(obj);
+}
+
+function mk(tagname, attrs, ...children) {
+	const el = document.createElement(tagname);
+	for(const [k,v] of iter(attrs)) {
+		if(k.slice(0,3) == "_on") {
+			const eventName = k.slice(3);
+			el.addEventListener(eventName, v);
+		} else if(k[0] == "_") {
+			// property, not attribute
+			el[k.slice(1)] = v;
+		} else {
+			if(v === false || v == null) {
+        continue;
+      } else if(v === true) {
+        el.setAttribute(k, "");
+        continue;
+      } else {
+  			el.setAttribute(k, v);
+      }
+		}
+	}
+	append(el, children);
+	return el;
+}
+
+/* Create shortcuts for every known HTML element */
+[
+  "a",
+  "abbr",
+  "acronym",
+  "address",
+  "applet",
+  "area",
+  "article",
+  "aside",
+  "audio",
+  "b",
+  "base",
+  "basefont",
+  "bdo",
+  "big",
+  "blockquote",
+  "body",
+  "br",
+  "button",
+  "canvas",
+  "caption",
+  "center",
+  "cite",
+  "code",
+  "col",
+  "colgroup",
+  "datalist",
+  "dd",
+  "del",
+  "details",
+  "dfn",
+  "dialog",
+  "div",
+  "dl",
+  "dt",
+  "em",
+  "embed",
+  "fieldset",
+  "figcaption",
+  "figure",
+  "font",
+  "footer",
+  "form",
+  "frame",
+  "frameset",
+  "head",
+  "header",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "hr",
+  "html",
+  "i",
+  "iframe",
+  "img",
+  "input",
+  "ins",
+  "kbd",
+  "label",
+  "legend",
+  "li",
+  "link",
+  "main",
+  "map",
+  "mark",
+  "meta",
+  "meter",
+  "nav",
+  "nobr",
+  "noscript",
+  "object",
+  "ol",
+  "optgroup",
+  "option",
+  "output",
+  "p",
+  "param",
+  "pre",
+  "progress",
+  "q",
+  "s",
+  "samp",
+  "script",
+  "section",
+  "select",
+  "small",
+  "source",
+  "span",
+  "strike",
+  "strong",
+  "style",
+  "sub",
+  "summary",
+  "sup",
+  "table",
+  "tbody",
+  "td",
+  "template",
+  "textarea",
+  "tfoot",
+  "th",
+  "thead",
+  "time",
+  "title",
+  "tr",
+  "u",
+  "ul",
+  "var",
+  "video",
+  "wbr",
+  "xmp",
+].forEach(tagname=>{
+	mk[tagname] = (...args) => mk(tagname, ...args);
+});
+
+function* nodesFromChildList(children) {
+	for(const child of children.flat(Infinity)) {
+		if(child instanceof Node) {
+			yield child;
+		} else {
+			yield new Text(child);
+		}
+	}
+}
+function append(el, ...children) {
+	for(const child of nodesFromChildList(children)) {
+		if(el instanceof Node) el.appendChild(child);
+		else el.push(child);
+	}
+	return el;
+}
+
+function insertAfter(el, ...children) {
+	for(const child of nodesFromChildList(children)) {
+		el.parentNode.insertBefore(child, el.nextSibling);
+	}
+	return el;
+}
+
+function clearContents(el) {
+	el.innerHTML = "";
+	return el;
+}
+
+function parseHTML(markup) {
+	if(markup.toLowerCase().trim().indexOf('<!doctype') === 0) {
+		const doc = document.implementation.createHTMLDocument("");
+		doc.documentElement.innerHTML = markup;
+		return doc;
+	} else {
+		const el = mk.template({});
+		el.innerHTML = markup;
+		return el.content;
+	}
+}</script>
+<script>/* Boilerplate: script-dfn-panel */
+"use strict";
+{
+let dfnPanelData = {
+"attester①": {"dfnID":"attester\u2460","dfnText":"attester","external":false,"refSections":[],"url":"#attester\u2460"},
+"consumer①": {"dfnID":"consumer\u2460","dfnText":"consumer","external":false,"refSections":[{"refs":[{"id":"ref-for-consumer\u2460"}],"title":"4.6. Verifier"}],"url":"#consumer\u2460"},
+"custodian①": {"dfnID":"custodian\u2460","dfnText":"custodian","external":false,"refSections":[{"refs":[{"id":"ref-for-custodian\u2460"}],"title":"1.2. Role and function"},{"refs":[{"id":"ref-for-custodian\u2460\u2460"}],"title":"3.2. DID resolution"}],"url":"#custodian\u2460"},
+"did-provider": {"dfnID":"did-provider","dfnText":"DID provider","external":false,"refSections":[{"refs":[{"id":"ref-for-did-provider"},{"id":"ref-for-did-provider\u2460"}],"title":"1.2. Role and function"},{"refs":[{"id":"ref-for-did-provider\u2461"}],"title":"3.1. Namespace resolution"}],"url":"#did-provider"},
+"did-resolution": {"dfnID":"did-resolution","dfnText":"DID resolution","external":false,"refSections":[{"refs":[{"id":"ref-for-did-resolution"},{"id":"ref-for-did-resolution\u2460"}],"title":"1.2. Role and function"}],"url":"#did-resolution"},
+"did-resolver": {"dfnID":"did-resolver","dfnText":"DID resolver","external":false,"refSections":[{"refs":[{"id":"ref-for-did-resolver"}],"title":"1.2. Role and function"}],"url":"#did-resolver"},
+"namespace-provider": {"dfnID":"namespace-provider","dfnText":"namespace provider","external":false,"refSections":[{"refs":[{"id":"ref-for-namespace-provider"}],"title":"1.2. Role and function"}],"url":"#namespace-provider"},
+"namespace-resolution": {"dfnID":"namespace-resolution","dfnText":"namespace resolution","external":false,"refSections":[{"refs":[{"id":"ref-for-namespace-resolution"}],"title":"1.2. Role and function"},{"refs":[{"id":"ref-for-namespace-resolution\u2460"},{"id":"ref-for-namespace-resolution\u2461"}],"title":"3.1. Namespace resolution"}],"url":"#namespace-resolution"},
+"namespace-resolver": {"dfnID":"namespace-resolver","dfnText":"namespace resolver","external":false,"refSections":[{"refs":[{"id":"ref-for-namespace-resolver"}],"title":"1.2. Role and function"}],"url":"#namespace-resolver"},
+"namespace①": {"dfnID":"namespace\u2460","dfnText":"namespace","external":false,"refSections":[{"refs":[{"id":"ref-for-namespace\u2460"}],"title":"2.2. recordId"},{"refs":[{"id":"ref-for-namespace\u2460\u2460"},{"id":"ref-for-namespace\u2460\u2461"}],"title":"3.1. Namespace resolution"},{"refs":[{"id":"ref-for-namespace\u2460\u2462"}],"title":"3.2. DID resolution"}],"url":"#namespace\u2460"},
+"producer①": {"dfnID":"producer\u2460","dfnText":"producer","external":false,"refSections":[],"url":"#producer\u2460"},
+"record-id①": {"dfnID":"record-id\u2460","dfnText":"recordId","external":false,"refSections":[{"refs":[{"id":"ref-for-record-id\u2460"}],"title":"2.3. Namespace"}],"url":"#record-id\u2460"},
+"record①": {"dfnID":"record\u2460","dfnText":"Record","external":false,"refSections":[{"refs":[{"id":"ref-for-record\u2460"}],"title":"2.2. recordId"},{"refs":[{"id":"ref-for-record\u2460\u2460"}],"title":"4.1. Producer"},{"refs":[{"id":"ref-for-record\u2460\u2461"}],"title":"4.6. Verifier"}],"url":"#record\u2460"},
+"role": {"dfnID":"role","dfnText":"role","external":false,"refSections":[{"refs":[{"id":"ref-for-role"}],"title":"1.2. Role and function"},{"refs":[{"id":"ref-for-role\u2460"}],"title":"3.1. Namespace resolution"},{"refs":[{"id":"ref-for-role\u2461"},{"id":"ref-for-role\u2462"}],"title":"3.2. DID resolution"},{"refs":[{"id":"ref-for-role\u2463"}],"title":"4.1. Producer"},{"refs":[{"id":"ref-for-role\u2464"}],"title":"4.2. Custodian"},{"refs":[{"id":"ref-for-role\u2465"}],"title":"4.3. Consumer"},{"refs":[{"id":"ref-for-role\u2466"}],"title":"4.4. Source adapter"},{"refs":[{"id":"ref-for-role\u2467"}],"title":"4.5. Attester"},{"refs":[{"id":"ref-for-role\u2468"}],"title":"4.6. Verifier"}],"url":"#role"},
+"source-adapter①": {"dfnID":"source-adapter\u2460","dfnText":"source adapter","external":false,"refSections":[],"url":"#source-adapter\u2460"},
+"verifier①": {"dfnID":"verifier\u2460","dfnText":"verifier","external":false,"refSections":[],"url":"#verifier\u2460"},
+};
+
+document.addEventListener("DOMContentLoaded", ()=>{
+    genAllDfnPanels();
+});
+
+function genAllDfnPanels() {
+    for(const panelData of Object.values(dfnPanelData)) {
+        const dfnID = panelData.dfnID;
+        const dfn = document.getElementById(dfnID);
+        if(!dfn) {
+            console.log(`Can't find dfn#${dfnID}.`, panelData);
+            continue;
+        }
+        dfn.panelData = panelData;
+        genDfnPanel(dfn, panelData);
+    }
+}
+
+function genDfnPanel(dfn, { dfnID, url, dfnText, refSections, external }) {
+    const dfnPanel = mk.dialog({
+        class: "dfn-panel",
+        id: `infopanel-for-${dfnID}`,
+        popover: "hint",
+        "data-for": dfnID,
+        "aria-labelledby": `infopaneltitle-for-${dfnID}`,
+        },
+        mk.span({id:`infopaneltitle-for-${dfnID}`, style:"display:none"},
+            `Info about the '${dfnText}' ${external?"external":""} reference.`),
+        mk.a({href:url, class:"dfn-link"}, url),
+        refSections.length == 0 ? [] :
+            mk.b({}, "Referenced in:"),
+            mk.ul({},
+                ...refSections.map(section=>
+                    mk.li({},
+                        ...section.refs.map((ref, refI)=>
+                            [
+                                mk.a({ href: `#${ref.id}` },
+                                    (refI == 0) ? section.title : `(${refI + 1})`
+                                ),
+                                " ",
+                            ]
+                        ),
+                    ),
+                ),
+            ),
+        genLinkingSyntaxes(dfn),
+    );
+
+    dfnPanel.addEventListener('click', (event) => {
+        if (event.target.nodeName == 'A') {
+            scrollToTargetAndHighlight(event);
+            pinDfnPanel(dfnPanel);
+        }
+        event.stopPropagation();
+        refocusOnTarget(event);
+    });
+
+    dfnPanel.addEventListener('toggle', event=>{
+        if(event.newState == "closed") {
+            unpinDfnPanel(dfnPanel);
+        }
+    });
+
+    dfnPanel.dfn = dfn;
+    dfn.dfnPanel = dfnPanel;
+    dfn.after(dfnPanel);
+    const button = mk.button(
+        {
+            class:"dfn-panelbutton",
+            "popovertarget":dfnPanel.id
+        },
+        ...dfn.childNodes
+    );
+    dfn.append(button);
+    return dfnPanel;
+}
+
+function pinDfnPanel(dfnPanel) {
+    // Switch it to "activated" state, which pins it.
+    dfnPanel.classList.add("activated");
+}
+
+function unpinDfnPanel(dfnPanel) {
+    dfnPanel.classList.remove("activated");
+}
+
+function refocusOnTarget(event) {
+    const target = event.target;
+    setTimeout(() => {
+        // Refocus on the event.target element.
+        // This is needed after browser scrolls to the destination.
+        target.focus();
+    });
+}
+
+function scrollToTargetAndHighlight(event) {
+    let hash = event.target.hash;
+    if (hash) {
+        hash = decodeURIComponent(hash.substring(1));
+        const dest = document.getElementById(hash);
+        if (dest) {
+            dest.classList.add('highlighted');
+            setTimeout(() => dest.classList.remove('highlighted'), 1000);
+        }
+    }
+}
+
+// Functions, divided by link type, that wrap an autolink's
+// contents with the appropriate outer syntax.
+// Alternately, a string naming another type they format
+// the same as.
+function needsFor(type) {
+    switch(type) {
+        case "descriptor":
+        case "value":
+        case "element-attr":
+        case "attr-value":
+        case "element-state":
+        case "method":
+        case "constructor":
+        case "argument":
+        case "attribute":
+        case "const":
+        case "dict-member":
+        case "event":
+        case "enum-value":
+        case "stringifier":
+        case "serializer":
+        case "iterator":
+        case "maplike":
+        case "setlike":
+        case "state":
+        case "mode":
+        case "context":
+        case "facet": return true;
+
+        default: return false;
+    }
+}
+function refusesFor(type) {
+    switch(type) {
+        case "property":
+        case "element":
+        case "interface":
+        case "namespace":
+        case "callback":
+        case "dictionary":
+        case "enum":
+        case "exception":
+        case "typedef":
+        case "http-header":
+        case "permission": return true;
+
+        default: return false;
+    }
+}
+function linkFormatterFromType(type) {
+    switch(type) {
+        case 'scheme':
+        case 'permission':
+        case 'dfn': return (text) => `[=${text}=]`;
+
+        case 'abstract-op': return (text) => `[\$${text}\$]`;
+
+        case 'function':
+        case 'at-rule':
+        case 'selector':
+        case 'value': return (text) => `''${text}''`;
+
+        case 'http-header': return (text) => `[:${text}:]`;
+
+        case 'interface':
+        case 'constructor':
+        case 'method':
+        case 'argument':
+        case 'attribute':
+        case 'callback':
+        case 'dictionary':
+        case 'dict-member':
+        case 'enum':
+        case 'enum-value':
+        case 'exception':
+        case 'const':
+        case 'typedef':
+        case 'stringifier':
+        case 'serializer':
+        case 'iterator':
+        case 'maplike':
+        case 'setlike':
+        case 'extended-attribute':
+        case 'event':
+        case 'idl': return (text) => `{{${text}}}`;
+
+        case 'element-state':
+        case 'element-attr':
+        case 'attr-value':
+        case 'element': return (element) => `<{${element}}>`;
+
+        case 'grammar': return (text) => `${text} (within a <pre class=prod>)`;
+
+        case 'type': return (text)=> `<<${text}>>`;
+
+        case 'descriptor':
+        case 'property': return (text) => `'${text}'`;
+
+        default: return;
+    };
+};
+
+function genLinkingSyntaxes(dfn) {
+    if(dfn.tagName != "DFN") return;
+
+    const type = dfn.getAttribute('data-dfn-type');
+    if(!type) {
+        console.log(`<dfn> doesn't have a data-dfn-type:`, dfn);
+        return [];
+    }
+
+    // Return a function that wraps link text based on the type
+    const linkFormatter = linkFormatterFromType(type);
+    if(!linkFormatter) {
+        console.log(`<dfn> has an unknown data-dfn-type:`, dfn);
+        return [];
+    }
+
+    let ltAlts;
+    if(dfn.hasAttribute('data-lt')) {
+        ltAlts = dfn.getAttribute('data-lt')
+            .split("|")
+            .map(x=>x.trim());
+    } else {
+        ltAlts = [dfn.textContent.trim()];
+    }
+    if(type == "type") {
+        // lt of "<foo>", but "foo" is the interior;
+        // <<foo/bar>> is how you write it with a for,
+        // not <foo/<bar>> or whatever.
+        for(var i = 0; i < ltAlts.length; i++) {
+            const lt = ltAlts[i];
+            const match = /<(.*)>/.exec(lt);
+            if(match) { ltAlts[i] = match[1]; }
+        }
+    }
+
+    let forAlts;
+    if(dfn.hasAttribute('data-dfn-for')) {
+        forAlts = dfn.getAttribute('data-dfn-for')
+            .split(",")
+            .map(x=>x.trim());
+    } else {
+        forAlts = [''];
+    }
+
+    let linkingSyntaxes = [];
+    if(!needsFor(type)) {
+        for(const lt of ltAlts) {
+            linkingSyntaxes.push(linkFormatter(lt));
+        }
+    }
+    if(!refusesFor(type)) {
+        for(const f of forAlts) {
+            linkingSyntaxes.push(linkFormatter(`${f}/${ltAlts[0]}`))
+        }
+    }
+    return [
+        mk.b({}, 'Possible linking syntaxes:'),
+        mk.ul({},
+            ...linkingSyntaxes.map(link => {
+                const copyLink = async () =>
+                    await navigator.clipboard.writeText(link);
+                return mk.li({},
+                    mk.div({ class: 'link-item' },
+                        mk.button({
+                            class: 'copy-icon', title: 'Copy',
+                            type: 'button',
+                            _onclick: copyLink,
+                            tabindex: 0,
+                        }, mk.span({ class: 'icon' }) ),
+                        mk.span({}, link)
+                    )
+                );
+            })
+        )
+    ];
+}
+}
+</script>
+<script>/* Boilerplate: script-ref-hints */
+"use strict";
+{
+let refsData = {
+"#consumer①": {"displayText":"consumer","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"consumer","type":"dfn","url":"#consumer\u2460"},
+"#custodian①": {"displayText":"custodian","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"custodian","type":"dfn","url":"#custodian\u2460"},
+"#did-provider": {"displayText":"did provider","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"did provider","type":"dfn","url":"#did-provider"},
+"#did-resolution": {"displayText":"did resolution","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"did resolution","type":"dfn","url":"#did-resolution"},
+"#did-resolver": {"displayText":"did resolver","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"did resolver","type":"dfn","url":"#did-resolver"},
+"#namespace-provider": {"displayText":"namespace provider","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"namespace provider","type":"dfn","url":"#namespace-provider"},
+"#namespace-resolution": {"displayText":"namespace resolution","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"namespace resolution","type":"dfn","url":"#namespace-resolution"},
+"#namespace-resolver": {"displayText":"namespace resolver","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"namespace resolver","type":"dfn","url":"#namespace-resolver"},
+"#namespace①": {"displayText":"namespace","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"namespace","type":"dfn","url":"#namespace\u2460"},
+"#record-id①": {"displayText":"recordid","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"recordid","type":"dfn","url":"#record-id\u2460"},
+"#record①": {"displayText":"record","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"record","type":"dfn","url":"#record\u2460"},
+"#role": {"displayText":"role","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"role","type":"dfn","url":"#role"},
+};
+
+function mkRefHint(link, ref) {
+    const linkText = link.textContent;
+    let dfnTextElements = '';
+    if (ref.displayText.toLowerCase() != linkText.toLowerCase()) {
+        // Give the original term if it's being displayed in a different way.
+        // But allow casing differences, they're insignificant.
+        dfnTextElements =
+            mk.li({},
+                mk.b({}, "Term: "),
+                mk.span({}, ref.displayText)
+            );
+    }
+    const forList = ref.for_;
+    let forListElements;
+    if(forList.length == 0) {
+        forListElements = [];
+    } else if(forList.length == 1) {
+        forListElements = mk.li({},
+            mk.b({}, "For: "),
+            mk.span({}, forList[0]),
+        );
+    } else {
+        forListElements = mk.li({},
+            mk.b({}, "For: "),
+            mk.ul({},
+                ...forList.map(forItem =>
+                    mk.li({},
+                        mk.span({}, forItem)
+                    ),
+                ),
+            ),
+        );
+    }
+    const url = ref.url;
+    const safeUrl = encodeURIComponent(url);
+    const hintPanel = mk.aside({
+        class: "ref-hint",
+        id: `ref-hint-for-${safeUrl}`,
+        "data-for": url,
+        "aria-labelled-by": `ref-hint-for-${safeUrl}`,
+    },
+        mk.ul({},
+            dfnTextElements,
+            mk.li({},
+                mk.b({}, "URL: "),
+                mk.a({ href: url, class: "ref" }, url),
+            ),
+            mk.li({},
+                mk.b({}, "Type: "),
+                mk.span({}, `${ref.type}`),
+            ),
+            mk.li({},
+                mk.b({}, "Spec: "),
+                mk.span({}, `${ref.spec ? ref.spec : ''}`),
+            ),
+            forListElements
+        ),
+    );
+    hintPanel.forLink = link;
+    setupRefHintEventListeners(link, hintPanel);
+    return hintPanel;
+}
+
+function hideAllRefHints() {
+    queryAll(".ref-hint").forEach(el=>hideRefHint(el));
+}
+
+function hideRefHint(refHint) {
+    const link = refHint.forLink;
+    link.setAttribute("aria-expanded", "false");
+    if(refHint.teardownEventListeners) {
+        refHint.teardownEventListeners();
+    }
+    refHint.remove();
+}
+
+function showRefHint(link) {
+    if(link.classList.contains("dfn-link")) return;
+    const url = link.getAttribute("href");
+    const refHintKey = link.getAttribute("data-refhint-key");
+    let key = url;
+    if(refHintKey) {
+        key = refHintKey + "_" + url;
+    }
+    const ref = refsData[key];
+    if(!ref) return;
+
+    hideAllRefHints(); // Only display one at this time.
+
+    const refHint = mkRefHint(link, ref);
+    append(document.body, refHint);
+    link.setAttribute("aria-expanded", "true");
+    positionRefHint(refHint);
+}
+
+function setupRefHintEventListeners(link, refHint) {
+    if (refHint.teardownEventListeners) return;
+    // Add event handlers to hide the refHint after the user moves away
+    // from both the link and refHint, if not hovering either within one second.
+    let timeout = null;
+    const startHidingRefHint = (event) => {
+        if (timeout) {
+            clearTimeout(timeout);
+        }
+        timeout = setTimeout(() => {
+            hideRefHint(refHint);
+        }, 1000);
+    }
+    const resetHidingRefHint = (event) => {
+        if (timeout) clearTimeout(timeout);
+        timeout = null;
+    };
+    link.addEventListener("mouseleave", startHidingRefHint);
+    link.addEventListener("mouseenter", resetHidingRefHint);
+    link.addEventListener("blur", startHidingRefHint);
+    link.addEventListener("focus", resetHidingRefHint);
+    refHint.addEventListener("mouseleave", startHidingRefHint);
+    refHint.addEventListener("mouseenter", resetHidingRefHint);
+    refHint.addEventListener("blur", startHidingRefHint);
+    refHint.addEventListener("focus", resetHidingRefHint);
+
+    refHint.teardownEventListeners = () => {
+        // remove event listeners
+        resetHidingRefHint();
+        link.removeEventListener("mouseleave", startHidingRefHint);
+        link.removeEventListener("mouseenter", resetHidingRefHint);
+        link.removeEventListener("blur", startHidingRefHint);
+        link.removeEventListener("focus", resetHidingRefHint);
+        refHint.removeEventListener("mouseleave", startHidingRefHint);
+        refHint.removeEventListener("mouseenter", resetHidingRefHint);
+        refHint.removeEventListener("blur", startHidingRefHint);
+        refHint.removeEventListener("focus", resetHidingRefHint);
+    };
+}
+
+function positionRefHint(refHint) {
+    const link = refHint.forLink;
+    const linkPos = getBounds(link);
+    refHint.style.top = linkPos.bottom + "px";
+    refHint.style.left = linkPos.left + "px";
+
+    const panelPos = refHint.getBoundingClientRect();
+    const panelMargin = 8;
+    const maxRight = document.body.parentNode.clientWidth - panelMargin;
+    if (panelPos.right > maxRight) {
+        const overflowAmount = panelPos.right - maxRight;
+        const newLeft = Math.max(panelMargin, linkPos.left - overflowAmount);
+        refHint.style.left = newLeft + "px";
+    }
+}
+
+// TODO: shared util
+// Returns the root-level absolute position {left and top} of element.
+function getBounds(el, relativeTo=document.body) {
+    const relativeRect = relativeTo.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+    const top = elRect.top - relativeRect.top;
+    const left = elRect.left - relativeRect.left;
+    return {
+        top,
+        left,
+        bottom: top + elRect.height,
+        right: left + elRect.width,
+    }
+}
+
+function showRefHintListener(e) {
+    // If the target isn't in a link (or is a link),
+    // just ignore it.
+    let link = e.target.closest("a");
+    if(!link) return;
+
+    // If the target is in a ref-hint panel
+    // (aka a link in the already-open one),
+    // also just ignore it.
+    if(link.closest(".ref-hint")) return;
+
+    // Otherwise, show the panel for the link.
+    showRefHint(link);
+}
+
+function hideAllHintsListener(e) {
+    // If the click is inside a ref-hint panel, ignore it.
+    if(e.target.closest(".ref-hint")) return;
+    // Otherwise, close all the current panels.
+    hideAllRefHints();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    document.body.addEventListener("mousedown", showRefHintListener);
+    document.body.addEventListener("focus", showRefHintListener);
+
+    document.body.addEventListener("click", hideAllHintsListener);
+});
+
+window.addEventListener("resize", () => {
+    // Hide any open ref hint.
+    hideAllRefHints();
+});
+}
+</script>
