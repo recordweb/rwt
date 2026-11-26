@@ -1,0 +1,151 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix rwo:  <https://w3id.org/recordweb/ontology#> .
+@prefix rwt:  <https://w3id.org/recordweb/terms#> .
+
+<https://w3id.org/recordweb/terms> a skos:ConceptScheme ;
+    dct:title "RecordWeb Terminology"@en , "RecordWeb Terminologie"@de ;
+    dct:source <https://recordweb.github.io/rwt/> ;
+    skos:hasTopConcept rwt:record , rwt:record-id , rwt:namespace , rwt:namespace-resolution , rwt:namespace-resolver , rwt:did-resolution , rwt:did-resolver , rwt:role .
+
+rwt:record a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:topConceptOf <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "Record"@en , "Record"@de ;
+    skos:definition "Information in the sense of ISO 15489 that consists of exactly four components: identity (the DID of the Record), metadata, payload (the versions of the Record and their content) and integrity (the recordHash)."@en ,
+                    "Information im Sinne von ISO 15489, bestehend aus genau vier Komponenten: Identität (die DID des Records), Metadaten, Payload (die Versionen des Records und ihr Inhalt) und Integrität (der recordHash)."@de ;
+    skos:related rwt:record-id ;
+    skos:closeMatch rwo:Record ;
+    dct:source <https://recordweb.github.io/rwt/#record> .
+
+rwt:record-id a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:topConceptOf <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "recordId"@en , "recordId"@de ;
+    skos:altLabel "record ID"@en ;
+    skos:definition "The component of an RWP DID that identifies a Record within its namespace. A recordId is unique within its namespace and is never reused."@en ,
+                    "Die Komponente einer RWP-DID, die einen Record innerhalb seines Namespace identifiziert. Eine recordId ist innerhalb ihres Namespace eindeutig und wird nie wiederverwendet."@de ;
+    skos:related rwt:namespace , rwt:record ;
+    dct:source <https://recordweb.github.io/rwt/#record-id> .
+
+rwt:namespace a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:topConceptOf <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "namespace"@en , "Namensraum"@de ;
+    skos:altLabel "Namespace"@de ;
+    skos:definition "The component of an RWP DID that identifies the scope in which a recordId is unique and in which the DID is resolved."@en ,
+                    "Die Komponente einer RWP-DID, die den Bereich bezeichnet, in dem eine recordId eindeutig ist und in dem die DID aufgelöst wird."@de ;
+    skos:related rwt:record-id , rwt:namespace-resolution , rwt:did-provider ;
+    dct:source <https://recordweb.github.io/rwt/#namespace> .
+
+rwt:namespace-resolution a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:topConceptOf <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "namespace resolution"@en , "Namensraum-Auflösung"@de ;
+    skos:definition "The function of determining, for a namespace, the DID provider that is responsible for it."@en ,
+                    "Die Funktion, für einen Namespace den zuständigen DID-Provider zu bestimmen."@de ;
+    skos:related rwt:namespace-resolver , rwt:namespace-provider ;
+    dct:source <https://recordweb.github.io/rwt/#namespace-resolution> .
+
+rwt:namespace-resolver a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:topConceptOf <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "namespace resolver"@en , "Namensraum-Resolver"@de ;
+    skos:definition "A component that performs namespace resolution."@en ,
+                    "Eine Komponente, die die Namensraum-Auflösung durchführt."@de ;
+    skos:related rwt:namespace-resolution ;
+    dct:source <https://recordweb.github.io/rwt/#namespace-resolver> .
+
+rwt:namespace-provider a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "namespace provider"@en , "Namensraum-Provider"@de ;
+    skos:definition "A role that provides, for a globally resolvable namespace, the information needed for namespace resolution. A namespace provider does not provide DID documents or Records."@en ,
+                    "Eine Rolle, die für einen global auflösbaren Namespace die für die Namensraum-Auflösung nötigen Informationen bereitstellt. Ein Namensraum-Provider stellt weder DID-Dokumente noch Records bereit."@de ;
+    skos:broader rwt:role ;
+    skos:related rwt:namespace-resolution ;
+    dct:source <https://recordweb.github.io/rwt/#namespace-provider> .
+
+rwt:did-resolution a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:topConceptOf <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "DID resolution"@en , "DID-Auflösung"@de ;
+    skos:definition "The function of obtaining the DID document for a DID, as defined in W3C DID Core."@en ,
+                    "Die Funktion, das DID-Dokument zu einer DID zu beschaffen, wie in W3C DID Core definiert."@de ;
+    skos:related rwt:did-resolver , rwt:did-provider ;
+    dct:source <https://recordweb.github.io/rwt/#did-resolution> .
+
+rwt:did-resolver a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:topConceptOf <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "DID resolver"@en , "DID-Resolver"@de ;
+    skos:definition "A component that takes a DID as input and returns the DID document. A DID resolver is not an RWP role."@en ,
+                    "Eine Komponente, die eine DID entgegennimmt und das DID-Dokument liefert. Ein DID-Resolver ist keine RWP-Rolle."@de ;
+    skos:related rwt:did-resolution ;
+    dct:source <https://recordweb.github.io/rwt/#did-resolver> .
+
+rwt:did-provider a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "DID provider"@en , "DID-Provider"@de ;
+    skos:definition "A role that serves the DID documents of a namespace and retains every DID document version for as long as the DID is resolvable."@en ,
+                    "Eine Rolle, die die DID-Dokumente eines Namespace bereitstellt und jede DID-Dokument-Version aufbewahrt, solange die DID auflösbar ist."@de ;
+    skos:broader rwt:role ;
+    skos:related rwt:did-resolution , rwt:namespace ;
+    dct:source <https://recordweb.github.io/rwt/#did-provider> .
+
+rwt:role a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:topConceptOf <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "role"@en , "Rolle"@de ;
+    skos:definition "A responsibility of an implementation. An implementation may perform more than one role. A role does not imply that an implementation fulfils requirements outside its claimed profiles, roles or exercised capabilities."@en ,
+                    "Eine Verantwortung einer Implementierung. Eine Implementierung kann mehrere Rollen wahrnehmen. Eine Rolle bedeutet nicht, dass eine Implementierung Anforderungen ausserhalb ihrer beanspruchten Profile, Rollen oder ausgeübten Fähigkeiten erfüllt."@de ;
+    dct:source <https://recordweb.github.io/rwt/#role> .
+
+rwt:producer a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "producer"@en , "Erzeuger"@de ;
+    skos:definition "A role that creates a new Record or a new version of a Record, including its finalisation where applicable."@en ,
+                    "Eine Rolle, die einen neuen Record oder eine neue Version eines Records erstellt, gegebenenfalls einschliesslich der Finalisierung."@de ;
+    skos:broader rwt:role ;
+    dct:source <https://recordweb.github.io/rwt/#producer> .
+
+rwt:custodian a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "custodian"@en , "Verwahrer"@de ;
+    skos:definition "A role that retains and manages Records or versions and makes them retrievable."@en ,
+                    "Eine Rolle, die Records oder Versionen aufbewahrt, verwaltet und abrufbar macht."@de ;
+    skos:broader rwt:role ;
+    dct:source <https://recordweb.github.io/rwt/#custodian> .
+
+rwt:consumer a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "consumer"@en , "Nutzer"@de ;
+    skos:definition "A role that uses Records created or managed by another implementation. A consumer retrieves Records and may validate them."@en ,
+                    "Eine Rolle, die Records nutzt, die eine andere Implementierung erstellt oder verwaltet. Ein Nutzer ruft Records ab und kann sie validieren."@de ;
+    skos:broader rwt:role ;
+    dct:source <https://recordweb.github.io/rwt/#consumer> .
+
+rwt:source-adapter a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "source adapter"@en , "Quelladapter"@de ;
+    skos:altLabel "source-adapter"@en ;
+    skos:definition "A role that obtains, normalises and exposes source-provenance information from a non-RWP source system."@en ,
+                    "Eine Rolle, die Herkunftsinformationen aus einem Nicht-RWP-Quellsystem beschafft, normalisiert und bereitstellt."@de ;
+    skos:broader rwt:role ;
+    dct:source <https://recordweb.github.io/rwt/#source-adapter> .
+
+rwt:attester a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "attester"@en , "Bestätigende Stelle"@de ;
+    skos:definition "A role that creates and finalises a ConformanceRecord concerning an implementation assessment."@en ,
+                    "Eine Rolle, die einen ConformanceRecord zu einer Implementierungsbewertung erstellt und finalisiert."@de ;
+    skos:broader rwt:role ;
+    dct:source <https://recordweb.github.io/rwt/#attester> .
+
+rwt:verifier a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "verifier"@en , "Prüfer"@de ;
+    skos:definition "A role that verifies a Record, a version, a content or a DID document. A verifier may be independent of the consumer of the Record, for example an external auditor that issues a certificate about the result."@en ,
+                    "Eine Rolle, die einen Record, eine Version, einen Inhalt oder ein DID-Dokument prüft. Ein Prüfer kann vom Nutzer des Records unabhängig sein, etwa eine externe Prüfgesellschaft, die eine Bescheinigung über das Ergebnis ausstellt."@de ;
+    skos:broader rwt:role ;
+    skos:related rwt:consumer ;
+    dct:source <https://recordweb.github.io/rwt/#verifier> .

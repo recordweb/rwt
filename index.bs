@@ -1,0 +1,143 @@
+<pre class='metadata'>
+Title: RecordWeb Terminology (RWT)
+Shortname: rwt
+Status: CG-DRAFT
+Org: W3C
+ED: https://recordweb.github.io/rwt/
+Editor: Nik Jenzer, nik@triebwerkstatt.ch
+Abstract: 
+    RWT defines the terms used across RecordWeb reports. It provides one place where a term is defined, so that RWP, RWC and further reports refer to the same definition instead of repeating it.
+Repository: recordweb/rwt
+Markup Shorthands: markdown yes, css no
+Version History: https://github.com/recordweb/rwt/commits/main/index.bs
+!Version: 0.0.1
+</pre>
+
+<div class="copyright">
+<p>Copyright © 2026 the Contributors to the RecordWeb Terminology (RWT), published by the <a href="https://www.w3.org/community/recordweb/">RecordWeb Community Group</a> under the <a href="https://www.w3.org/community/about/process/cla/">W3C Community Contributor License Agreement (CLA)</a>. A human-readable <a href="https://www.w3.org/community/about/process/cla-deed/">summary</a> is available.</p>
+</div>
+
+
+# Introduction # {#intro}
+
+This report is the terminology of RecordWeb. It defines terms that are used in more than one RecordWeb report, for example in the RecordWeb Protocol (RWP) and the RecordWeb Concept (RWC).
+
+## Status of definitions ## {#status-of-definitions}
+
+* A definition in this report fixes the meaning of a term.
+* Requirements that use a term, expressed with RFC 2119 keywords, remain in the report that needs them, for example in RWP.
+* The English text is normative for the meaning of a term. Translations are informative (see [[#translations]]).
+* The terms are also published as a machine-readable SKOS concept scheme (see [[#skos]]).
+
+## Role and function ## {#role-and-function}
+
+This report distinguishes two kinds of terms:
+
+* A [=role=] is a responsibility of an implementation, for example [=custodian=] or [=DID provider=].
+* A function is an operation that a component performs, for example [=DID resolution=]. A function is not a role.
+
+The term *provider* is used for the role that provides something. The term *resolver* is used for the component that performs the corresponding resolution. This applies to namespaces and to DIDs.
+
+<table class="data">
+  <thead>
+    <tr><th>Subject<th>Role (provides)<th>Function (resolves)
+  <tbody>
+    <tr><td>Namespace<td>[=namespace provider=]<td>[=namespace resolution=] by a [=namespace resolver=]
+    <tr><td>DID<td>[=DID provider=]<td>[=DID resolution=] by a [=DID resolver=]
+</table>
+
+# Record terms # {#record-terms}
+
+## Record ## {#record}
+
+<dfn export id="record">Record</dfn>: information in the sense of ISO 15489 that consists of exactly four components: identity (the DID of the Record), metadata, payload (the versions of the Record and their content) and integrity (the `recordHash`).
+
+## recordId ## {#record-id}
+
+<dfn export id="record-id" data-lt="recordId|record ID">recordId</dfn>: the component of an RWP DID that identifies a [=Record=] within its [=namespace=]. A recordId is unique within its namespace and is never reused.
+
+Note: A recordId carries no routing semantics. The Record type, the owner or any other property of a Record is not derived from the recordId.
+
+## Namespace ## {#namespace}
+
+<dfn export id="namespace">namespace</dfn>: the component of an RWP DID that identifies the scope in which a [=recordId=] is unique and in which the DID is resolved.
+
+A namespace is either globally resolvable or locally scoped. A globally resolvable namespace is an opaque UUID version 4. It carries no organisational, geographical or routing meaning.
+
+# Resolution and provision # {#resolution}
+
+## Namespace resolution ## {#namespace-resolution-section}
+
+<dfn export id="namespace-resolution">namespace resolution</dfn>: the function of determining, for a [=namespace=], the [=DID provider=] that is responsible for it.
+
+<dfn export id="namespace-resolver">namespace resolver</dfn>: a component that performs [=namespace resolution=].
+
+<dfn export id="namespace-provider">namespace provider</dfn>: a [=role=] that provides, for a globally resolvable [=namespace=], the information needed for [=namespace resolution=]. A namespace provider does not provide DID documents or Records.
+
+## DID resolution ## {#did-resolution-section}
+
+<dfn export id="did-resolution">DID resolution</dfn>: the function of obtaining the DID document for a DID, as defined in W3C DID Core.
+
+<dfn export id="did-resolver">DID resolver</dfn>: a component that takes a DID as input and returns the DID document. A DID resolver is not an RWP [=role=].
+
+<dfn export id="did-provider">DID provider</dfn>: a [=role=] that serves the DID documents of a [=namespace=] and retains every DID document version for as long as the DID is resolvable.
+
+Note: A [=custodian=] makes Records retrievable. RWT therefore defines no separate role for providing Records.
+
+# Roles # {#roles}
+
+<dfn export id="role">role</dfn>: a responsibility of an implementation. An implementation may perform more than one role. A role does not imply that an implementation fulfils requirements outside its claimed profiles, roles or exercised capabilities.
+
+## Producer ## {#producer}
+
+<dfn export id="producer">producer</dfn>: a [=role=] that creates a new [=Record=] or a new version of a Record, including its finalisation where applicable.
+
+## Custodian ## {#custodian}
+
+<dfn export id="custodian">custodian</dfn>: a [=role=] that retains and manages Records or versions and makes them retrievable.
+
+## Consumer ## {#consumer}
+
+<dfn export id="consumer">consumer</dfn>: a [=role=] that uses Records created or managed by another implementation. A consumer retrieves Records and may validate them.
+
+## Source adapter ## {#source-adapter}
+
+<dfn export id="source-adapter" data-lt="source-adapter|source adapter">source adapter</dfn>: a [=role=] that obtains, normalises and exposes source-provenance information from a non-RWP source system.
+
+## Attester ## {#attester}
+
+<dfn export id="attester">attester</dfn>: a [=role=] that creates and finalises a ConformanceRecord concerning an implementation assessment.
+
+## Verifier ## {#verifier}
+
+<dfn export id="verifier">verifier</dfn>: a [=role=] that verifies a [=Record=], a version, a content or a DID document. A verifier may be independent of the [=consumer=] of the Record, for example an external auditor that issues a certificate about the result.
+
+# Translations # {#translations}
+
+This section is informative. The German terms are proposals. English is the normative language.
+
+<table class="data">
+  <thead>
+    <tr><th>English<th>Deutsch
+  <tbody>
+    <tr><td>Record<td>Record
+    <tr><td>recordId<td>recordId
+    <tr><td>namespace<td>Namensraum (alternativ: Namespace)
+    <tr><td>namespace resolution<td>Namensraum-Auflösung
+    <tr><td>namespace resolver<td>Namensraum-Resolver
+    <tr><td>namespace provider<td>Namensraum-Provider
+    <tr><td>DID resolution<td>DID-Auflösung
+    <tr><td>DID resolver<td>DID-Resolver
+    <tr><td>DID provider<td>DID-Provider
+    <tr><td>role<td>Rolle
+    <tr><td>producer<td>Erzeuger
+    <tr><td>custodian<td>Verwahrer
+    <tr><td>consumer<td>Nutzer
+    <tr><td>source adapter<td>Quelladapter
+    <tr><td>attester<td>Bestätigende Stelle
+    <tr><td>verifier<td>Prüfer
+</table>
+
+# Machine-readable representation # {#skos}
+
+This section is informative. The terms of this report are also published as a SKOS concept scheme. Concept IRIs use the prefix `rwt:`. The RecordWeb ontology uses the prefix `rwo:`. The IRI of the concept scheme is to be defined.
