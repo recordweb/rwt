@@ -6,7 +6,7 @@
 <https://w3id.org/recordweb/terms> a skos:ConceptScheme ;
     dct:title "RecordWeb Terminology"@en , "RecordWeb Terminologie"@de ;
     dct:source <https://recordweb.github.io/rwt/> ;
-    skos:hasTopConcept rwt:record , rwt:record-id , rwt:namespace , rwt:namespace-resolution , rwt:namespace-resolver , rwt:did-resolution , rwt:did-resolver , rwt:role .
+    skos:hasTopConcept rwt:record , rwt:record-id , rwt:namespace , rwt:namespace-resolution , rwt:namespace-resolver , rwt:did-resolution , rwt:did-resolver , rwt:role , rwt:content , rwt:content-value , rwt:content-fragment , rwt:fragment-scheme .
 
 rwt:record a skos:Concept ;
     skos:inScheme <https://w3id.org/recordweb/terms> ;
@@ -149,3 +149,40 @@ rwt:verifier a skos:Concept ;
     skos:broader rwt:role ;
     skos:related rwt:consumer ;
     dct:source <https://recordweb.github.io/rwt/#verifier> .
+
+rwt:content a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:topConceptOf <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "content"@en , "Content"@de ;
+    skos:altLabel "Inhalt"@de ;
+    skos:definition "One material form of the information of a version, identified by its contentHash. A content consists of a format (media type), a content value, a primary flag and a role."@en ,
+                    "Eine materielle Form der Information einer Version, identifiziert durch ihren contentHash. Ein Content besteht aus Format (Media Type), Inhaltswert, Primary-Kennzeichen und Rolle."@de ;
+    skos:related rwt:content-value , rwt:record ;
+    dct:source <https://recordweb.github.io/rwt/#content> .
+
+rwt:content-value a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:topConceptOf <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "content value"@en , "Inhaltswert"@de ;
+    skos:definition "The information carried by a content, independent of how it is encoded in the content member of a representation. For a JSON media type it is the JSON value, for a textual media type the decoded text, and for a binary media type the decoded bytes."@en ,
+                    "Die von einem Content getragene Information, unabhängig davon, wie sie im Member content einer Representation kodiert ist. Bei JSON ist es der JSON-Wert, bei Textformaten der dekodierte Text und bei Binärformaten die dekodierten Bytes."@de ;
+    skos:related rwt:content , rwt:content-fragment ;
+    dct:source <https://recordweb.github.io/rwt/#content-value> .
+
+rwt:content-fragment a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:topConceptOf <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "content fragment"@en , "Content-Fragment"@de ;
+    skos:definition "A part of a content value that is selected by the fragment of a DID URL. It is interpreted according to a fragment scheme. It selects a part only. It does not identify a content and does not change what the contentHash covers."@en ,
+                    "Ein Teil eines Inhaltswerts, der durch das Fragment einer DID URL ausgewählt wird. Es wird nach einem Fragmentschema interpretiert. Es wählt nur einen Teil aus, identifiziert keinen Content und ändert nicht, was der contentHash abdeckt."@de ;
+    skos:related rwt:content-value , rwt:fragment-scheme ;
+    dct:source <https://recordweb.github.io/rwt/#content-fragment> .
+
+rwt:fragment-scheme a skos:Concept ;
+    skos:inScheme <https://w3id.org/recordweb/terms> ;
+    skos:topConceptOf <https://w3id.org/recordweb/terms> ;
+    skos:prefLabel "fragment scheme"@en , "Fragmentschema"@de ;
+    skos:definition "The syntax and the interpretation rules that apply to a content fragment for a media type, for example JSON Pointer for application/json."@en ,
+                    "Die Syntax und die Auslegungsregeln, die für ein Content-Fragment bei einem Media Type gelten, zum Beispiel JSON Pointer für application/json."@de ;
+    skos:related rwt:content-fragment ;
+    dct:source <https://recordweb.github.io/rwt/#fragment-scheme> .

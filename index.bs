@@ -19,6 +19,8 @@ Version History: https://github.com/recordweb/rwt/commits/main/index.bs
 </div>
 
 
+
+
 # Introduction # {#intro}
 
 This report is the terminology of RecordWeb. It defines terms that are used in more than one RecordWeb report, for example in the RecordWeb Protocol (RWP) and the RecordWeb Concept (RWC).
@@ -46,6 +48,9 @@ The term *provider* is used for the role that provides something. The term *reso
     <tr><td>Namespace<td>[=namespace provider=]<td>[=namespace resolution=] by a [=namespace resolver=]
     <tr><td>DID<td>[=DID provider=]<td>[=DID resolution=] by a [=DID resolver=]
 </table>
+
+
+
 
 # Record terms # {#record-terms}
 
@@ -85,6 +90,30 @@ A namespace is either globally resolvable or locally scoped. A globally resolvab
 
 Note: A [=custodian=] makes Records retrievable. RWT therefore defines no separate role for providing Records.
 
+
+
+
+# Content terms # {#content-terms}
+
+## Content ## {#content}
+
+<dfn export id="content">content</dfn>: one material form of the information of a version, identified by its `contentHash`. A content consists of a format (media type), a [=content value=], a primary flag and a role.
+
+## Content value ## {#content-value}
+
+<dfn export id="content-value">content value</dfn>: the information carried by a [=content=], independent of how it is encoded in the `content` member of a representation. For a JSON media type it is the JSON value, for a textual media type it is the decoded text, and for a binary media type it is the decoded bytes.
+
+## Content fragment ## {#content-fragment}
+
+<dfn export id="content-fragment">content fragment</dfn>: a part of a [=content value=] that is selected by the fragment of a DID URL. A content fragment is interpreted according to a [=fragment scheme=]. It selects a part only. It does not identify a content and does not change what the `contentHash` covers.
+
+## Fragment scheme ## {#fragment-scheme}
+
+<dfn export id="fragment-scheme">fragment scheme</dfn>: the syntax and the interpretation rules that apply to a [=content fragment=] for a media type, for example JSON Pointer for `application/json`.
+
+
+
+
 # Roles # {#roles}
 
 <dfn export id="role">role</dfn>: a responsibility of an implementation. An implementation may perform more than one role. A role does not imply that an implementation fulfils requirements outside its claimed profiles, roles or exercised capabilities.
@@ -113,6 +142,9 @@ Note: A [=custodian=] makes Records retrievable. RWT therefore defines no separa
 
 <dfn export id="verifier">verifier</dfn>: a [=role=] that verifies a [=Record=], a version, a content or a DID document. A verifier may be independent of the [=consumer=] of the Record, for example an external auditor that issues a certificate about the result.
 
+
+
+
 # Translations # {#translations}
 
 This section is informative. The German terms are proposals. English is the normative language.
@@ -137,7 +169,14 @@ This section is informative. The German terms are proposals. English is the norm
     <tr><td>source adapter<td>Quelladapter
     <tr><td>attester<td>Bestätigende Stelle
     <tr><td>verifier<td>Prüfer
+    <tr><td>content<td>Content (Inhalt)
+    <tr><td>content value<td>Inhaltswert
+    <tr><td>content fragment<td>Content-Fragment
+    <tr><td>fragment scheme<td>Fragmentschema
 </table>
+
+
+
 
 # Machine-readable representation # {#skos}
 

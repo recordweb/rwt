@@ -27,6 +27,7 @@ Every term has a stable identifier. The `id` of a definition in `index.bs` is th
 ## Terms in this version
 
 - Record terms: Record, recordId, namespace
+- Content terms: content, content value, content fragment, fragment scheme
 - Resolution and provision: namespace resolution, namespace resolver, namespace provider, DID resolution, DID resolver, DID provider
 - Roles: role, producer, custodian, consumer, source adapter, attester, verifier
 
