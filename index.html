@@ -8,7 +8,7 @@
   <meta content="Bikeshed version e0b165ae4, updated Mon Nov 2 15:16:49 2026 -0800" name="generator">
   <link href="https://recordweb.github.io/rwt/" rel="canonical">
   <link href="https://www.w3.org/2008/site/images/favicon.ico" rel="icon">
-  <meta content="350bb24ae9cab9822d6f16392ff144a29e89c3d9" name="revision">
+  <meta content="2668600bab82b8933a4848208ba5434aea82e5f4" name="revision">
   <meta content="dark light" name="color-scheme">
   <link href="https://www.w3.org/StyleSheets/TR/2021/dark.css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css">
 <style>/* Boilerplate: style-autolinks */
@@ -588,7 +588,7 @@ dfn > a.self-link::before      { content: "#"; }
 </p>
    <h1 class="no-ref p-name" id="title">RecordWeb Terminology (RWT)</h1>
    <p id="w3c-state"><a href="https://www.w3.org/standards/types/#CG-DRAFT">Draft Community Group Report</a>,
-    <time class="dt-updated" datetime="2026-11-26">26 November 2026</time></p>
+    <time class="dt-updated" datetime="2026-12-17">17 December 2026</time></p>
    <details open>
     <summary>More details about this document</summary>
     <div data-fill-with="spec-metadata">
@@ -643,17 +643,25 @@ dfn > a.self-link::before      { content: "#"; }
       <li><a href="#did-resolution-section"><span class="secno">3.2</span> <span class="content">DID resolution</span></a>
      </ol>
     <li>
-     <a href="#roles"><span class="secno">4</span> <span class="content">Roles</span></a>
+     <a href="#content-terms"><span class="secno">4</span> <span class="content">Content terms</span></a>
      <ol class="toc">
-      <li><a href="#producer"><span class="secno">4.1</span> <span class="content">Producer</span></a>
-      <li><a href="#custodian"><span class="secno">4.2</span> <span class="content">Custodian</span></a>
-      <li><a href="#consumer"><span class="secno">4.3</span> <span class="content">Consumer</span></a>
-      <li><a href="#source-adapter"><span class="secno">4.4</span> <span class="content">Source adapter</span></a>
-      <li><a href="#attester"><span class="secno">4.5</span> <span class="content">Attester</span></a>
-      <li><a href="#verifier"><span class="secno">4.6</span> <span class="content">Verifier</span></a>
+      <li><a href="#content"><span class="secno">4.1</span> <span class="content">Content</span></a>
+      <li><a href="#content-value"><span class="secno">4.2</span> <span class="content">Content value</span></a>
+      <li><a href="#content-fragment"><span class="secno">4.3</span> <span class="content">Content fragment</span></a>
+      <li><a href="#fragment-scheme"><span class="secno">4.4</span> <span class="content">Fragment scheme</span></a>
      </ol>
-    <li><a href="#translations"><span class="secno">5</span> <span class="content">Translations</span></a>
-    <li><a href="#skos"><span class="secno">6</span> <span class="content">Machine-readable representation</span></a>
+    <li>
+     <a href="#roles"><span class="secno">5</span> <span class="content">Roles</span></a>
+     <ol class="toc">
+      <li><a href="#producer"><span class="secno">5.1</span> <span class="content">Producer</span></a>
+      <li><a href="#custodian"><span class="secno">5.2</span> <span class="content">Custodian</span></a>
+      <li><a href="#consumer"><span class="secno">5.3</span> <span class="content">Consumer</span></a>
+      <li><a href="#source-adapter"><span class="secno">5.4</span> <span class="content">Source adapter</span></a>
+      <li><a href="#attester"><span class="secno">5.5</span> <span class="content">Attester</span></a>
+      <li><a href="#verifier"><span class="secno">5.6</span> <span class="content">Verifier</span></a>
+     </ol>
+    <li><a href="#translations"><span class="secno">6</span> <span class="content">Translations</span></a>
+    <li><a href="#skos"><span class="secno">7</span> <span class="content">Machine-readable representation</span></a>
     <li>
      <a href="#w3c-conformance"><span class="secno"></span> <span class="content">Conformance</span></a>
      <ol class="toc">
@@ -684,9 +692,9 @@ dfn > a.self-link::before      { content: "#"; }
     <li data-md>
      <p>Requirements that use a term, expressed with RFC 2119 keywords, remain in the report that needs them, for example in RWP.</p>
     <li data-md>
-     <p>The English text is normative for the meaning of a term. Translations are informative (see <a href="#translations">§ 5 Translations</a>).</p>
+     <p>The English text is normative for the meaning of a term. Translations are informative (see <a href="#translations">§ 6 Translations</a>).</p>
     <li data-md>
-     <p>The terms are also published as a machine-readable SKOS concept scheme (see <a href="#skos">§ 6 Machine-readable representation</a>).</p>
+     <p>The terms are also published as a machine-readable SKOS concept scheme (see <a href="#skos">§ 7 Machine-readable representation</a>).</p>
    </ul>
    <h3 class="heading settled" data-level="1.2" id="role-and-function"><span class="secno">1.2. </span><span class="content">Role and function</span><a class="self-link" href="#role-and-function"></a></h3>
    <p>This report distinguishes two kinds of terms:</p>
@@ -735,21 +743,30 @@ dfn > a.self-link::before      { content: "#"; }
    <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="did-resolver">DID resolver</dfn>: a component that takes a DID as input and returns the DID document. A DID resolver is not an RWP <a data-link-type="dfn" href="#role" id="ref-for-role②">role</a>.</p>
    <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="did-provider">DID provider</dfn>: a <a data-link-type="dfn" href="#role" id="ref-for-role③">role</a> that serves the DID documents of a <a data-link-type="dfn" href="#namespace①" id="ref-for-namespace①③">namespace</a> and retains every DID document version for as long as the DID is resolvable.</p>
    <p class="note" role="note"><span class="marker">Note:</span> A <a data-link-type="dfn" href="#custodian①" id="ref-for-custodian①①">custodian</a> makes Records retrievable. RWT therefore defines no separate role for providing Records.</p>
-   <h2 class="heading settled" data-level="4" id="roles"><span class="secno">4. </span><span class="content">Roles</span><a class="self-link" href="#roles"></a></h2>
+   <h2 class="heading settled" data-level="4" id="content-terms"><span class="secno">4. </span><span class="content">Content terms</span><a class="self-link" href="#content-terms"></a></h2>
+   <h3 class="heading settled" data-level="4.1" id="content"><span class="secno">4.1. </span><span class="content">Content</span><a class="self-link" href="#content"></a></h3>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="content①">content</dfn>: one material form of the information of a version, identified by its <code>contentHash</code>. A content consists of a format (media type), a <a data-link-type="dfn" href="#content-value①" id="ref-for-content-value①">content value</a>, a primary flag and a role.</p>
+   <h3 class="heading settled" data-level="4.2" id="content-value"><span class="secno">4.2. </span><span class="content">Content value</span><a class="self-link" href="#content-value"></a></h3>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="content-value①">content value</dfn>: the information carried by a <a data-link-type="dfn" href="#content①" id="ref-for-content①">content</a>, independent of how it is encoded in the <code>content</code> member of a representation. For a JSON media type it is the JSON value, for a textual media type it is the decoded text, and for a binary media type it is the decoded bytes.</p>
+   <h3 class="heading settled" data-level="4.3" id="content-fragment"><span class="secno">4.3. </span><span class="content">Content fragment</span><a class="self-link" href="#content-fragment"></a></h3>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="content-fragment①">content fragment</dfn>: a part of a <a data-link-type="dfn" href="#content-value①" id="ref-for-content-value①①">content value</a> that is selected by the fragment of a DID URL. A content fragment is interpreted according to a <a data-link-type="dfn" href="#fragment-scheme①" id="ref-for-fragment-scheme①">fragment scheme</a>. It selects a part only. It does not identify a content and does not change what the <code>contentHash</code> covers.</p>
+   <h3 class="heading settled" data-level="4.4" id="fragment-scheme"><span class="secno">4.4. </span><span class="content">Fragment scheme</span><a class="self-link" href="#fragment-scheme"></a></h3>
+   <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="fragment-scheme①">fragment scheme</dfn>: the syntax and the interpretation rules that apply to a <a data-link-type="dfn" href="#content-fragment①" id="ref-for-content-fragment①">content fragment</a> for a media type, for example JSON Pointer for <code>application/json</code>.</p>
+   <h2 class="heading settled" data-level="5" id="roles"><span class="secno">5. </span><span class="content">Roles</span><a class="self-link" href="#roles"></a></h2>
    <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="role">role</dfn>: a responsibility of an implementation. An implementation may perform more than one role. A role does not imply that an implementation fulfils requirements outside its claimed profiles, roles or exercised capabilities.</p>
-   <h3 class="heading settled" data-level="4.1" id="producer"><span class="secno">4.1. </span><span class="content">Producer</span><a class="self-link" href="#producer"></a></h3>
+   <h3 class="heading settled" data-level="5.1" id="producer"><span class="secno">5.1. </span><span class="content">Producer</span><a class="self-link" href="#producer"></a></h3>
    <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="producer①">producer</dfn>: a <a data-link-type="dfn" href="#role" id="ref-for-role④">role</a> that creates a new <a data-link-type="dfn" href="#record①" id="ref-for-record①①">Record</a> or a new version of a Record, including its finalisation where applicable.</p>
-   <h3 class="heading settled" data-level="4.2" id="custodian"><span class="secno">4.2. </span><span class="content">Custodian</span><a class="self-link" href="#custodian"></a></h3>
+   <h3 class="heading settled" data-level="5.2" id="custodian"><span class="secno">5.2. </span><span class="content">Custodian</span><a class="self-link" href="#custodian"></a></h3>
    <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="custodian①">custodian</dfn>: a <a data-link-type="dfn" href="#role" id="ref-for-role⑤">role</a> that retains and manages Records or versions and makes them retrievable.</p>
-   <h3 class="heading settled" data-level="4.3" id="consumer"><span class="secno">4.3. </span><span class="content">Consumer</span><a class="self-link" href="#consumer"></a></h3>
+   <h3 class="heading settled" data-level="5.3" id="consumer"><span class="secno">5.3. </span><span class="content">Consumer</span><a class="self-link" href="#consumer"></a></h3>
    <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="consumer①">consumer</dfn>: a <a data-link-type="dfn" href="#role" id="ref-for-role⑥">role</a> that uses Records created or managed by another implementation. A consumer retrieves Records and may validate them.</p>
-   <h3 class="heading settled" data-level="4.4" id="source-adapter"><span class="secno">4.4. </span><span class="content">Source adapter</span><a class="self-link" href="#source-adapter"></a></h3>
+   <h3 class="heading settled" data-level="5.4" id="source-adapter"><span class="secno">5.4. </span><span class="content">Source adapter</span><a class="self-link" href="#source-adapter"></a></h3>
    <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export data-lt="source-adapter|source adapter" id="source-adapter①">source adapter</dfn>: a <a data-link-type="dfn" href="#role" id="ref-for-role⑦">role</a> that obtains, normalises and exposes source-provenance information from a non-RWP source system.</p>
-   <h3 class="heading settled" data-level="4.5" id="attester"><span class="secno">4.5. </span><span class="content">Attester</span><a class="self-link" href="#attester"></a></h3>
+   <h3 class="heading settled" data-level="5.5" id="attester"><span class="secno">5.5. </span><span class="content">Attester</span><a class="self-link" href="#attester"></a></h3>
    <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="attester①">attester</dfn>: a <a data-link-type="dfn" href="#role" id="ref-for-role⑧">role</a> that creates and finalises a ConformanceRecord concerning an implementation assessment.</p>
-   <h3 class="heading settled" data-level="4.6" id="verifier"><span class="secno">4.6. </span><span class="content">Verifier</span><a class="self-link" href="#verifier"></a></h3>
+   <h3 class="heading settled" data-level="5.6" id="verifier"><span class="secno">5.6. </span><span class="content">Verifier</span><a class="self-link" href="#verifier"></a></h3>
    <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="verifier①">verifier</dfn>: a <a data-link-type="dfn" href="#role" id="ref-for-role⑨">role</a> that verifies a <a data-link-type="dfn" href="#record①" id="ref-for-record①②">Record</a>, a version, a content or a DID document. A verifier may be independent of the <a data-link-type="dfn" href="#consumer①" id="ref-for-consumer①">consumer</a> of the Record, for example an external auditor that issues a certificate about the result.</p>
-   <h2 class="heading settled" data-level="5" id="translations"><span class="secno">5. </span><span class="content">Translations</span><a class="self-link" href="#translations"></a></h2>
+   <h2 class="heading settled" data-level="6" id="translations"><span class="secno">6. </span><span class="content">Translations</span><a class="self-link" href="#translations"></a></h2>
    <p>This section is informative. The German terms are proposals. English is the normative language.</p>
    <table class="data">
     <thead>
@@ -821,9 +838,25 @@ dfn > a.self-link::before      { content: "#"; }
      <tr>
       <td>verifier
       <td>Prüfer
+    
+     <tr>
+      <td>content
+      <td>Content (Inhalt)
+    
+     <tr>
+      <td>content value
+      <td>Inhaltswert
+    
+     <tr>
+      <td>content fragment
+      <td>Content-Fragment
+    
+     <tr>
+      <td>fragment scheme
+      <td>Fragmentschema
 
    </table>
-   <h2 class="heading settled" data-level="6" id="skos"><span class="secno">6. </span><span class="content">Machine-readable representation</span><a class="self-link" href="#skos"></a></h2>
+   <h2 class="heading settled" data-level="7" id="skos"><span class="secno">7. </span><span class="content">Machine-readable representation</span><a class="self-link" href="#skos"></a></h2>
    <p>This section is informative. The terms of this report are also published as a SKOS concept scheme. Concept IRIs use the prefix <code>rwt:</code>. The RecordWeb ontology uses the prefix <code>rwo:</code>. The IRI of the concept scheme is to be defined.</p>
   </main>
   <div data-fill-with="conformance">
@@ -867,24 +900,28 @@ dfn > a.self-link::before      { content: "#"; }
   <h2 class="heading no-num no-ref settled" id="index"><span class="content">Index</span><a class="self-link" href="#index"></a></h2>
   <h3 class="heading no-num no-ref settled" id="index-defined-here"><span class="content">Terms defined by this specification</span><a class="self-link" href="#index-defined-here"></a></h3>
   <ul class="index">
-   <li><a href="#attester①">attester</a><span>, in § 4.5</span>
-   <li><a href="#consumer①">consumer</a><span>, in § 4.3</span>
-   <li><a href="#custodian①">custodian</a><span>, in § 4.2</span>
+   <li><a href="#attester①">attester</a><span>, in § 5.5</span>
+   <li><a href="#consumer①">consumer</a><span>, in § 5.3</span>
+   <li><a href="#content①">content</a><span>, in § 4.1</span>
+   <li><a href="#content-fragment①">content fragment</a><span>, in § 4.3</span>
+   <li><a href="#content-value①">content value</a><span>, in § 4.2</span>
+   <li><a href="#custodian①">custodian</a><span>, in § 5.2</span>
    <li><a href="#did-provider">DID provider</a><span>, in § 3.2</span>
    <li><a href="#did-resolution">DID resolution</a><span>, in § 3.2</span>
    <li><a href="#did-resolver">DID resolver</a><span>, in § 3.2</span>
+   <li><a href="#fragment-scheme①">fragment scheme</a><span>, in § 4.4</span>
    <li><a href="#namespace①">namespace</a><span>, in § 2.3</span>
    <li><a href="#namespace-provider">namespace provider</a><span>, in § 3.1</span>
    <li><a href="#namespace-resolution">namespace resolution</a><span>, in § 3.1</span>
    <li><a href="#namespace-resolver">namespace resolver</a><span>, in § 3.1</span>
-   <li><a href="#producer①">producer</a><span>, in § 4.1</span>
+   <li><a href="#producer①">producer</a><span>, in § 5.1</span>
    <li><a href="#record①">Record</a><span>, in § 2.1</span>
    <li><a href="#record-id①">record ID</a><span>, in § 2.2</span>
    <li><a href="#record-id①">recordId</a><span>, in § 2.2</span>
-   <li><a href="#role">role</a><span>, in § 4</span>
-   <li><a href="#source-adapter①">source adapter</a><span>, in § 4.4</span>
-   <li><a href="#source-adapter①">source-adapter</a><span>, in § 4.4</span>
-   <li><a href="#verifier①">verifier</a><span>, in § 4.6</span>
+   <li><a href="#role">role</a><span>, in § 5</span>
+   <li><a href="#source-adapter①">source adapter</a><span>, in § 5.4</span>
+   <li><a href="#source-adapter①">source-adapter</a><span>, in § 5.4</span>
+   <li><a href="#verifier①">verifier</a><span>, in § 5.6</span>
   </ul>
   <h2 class="heading no-num no-ref settled" id="references"><span class="content">References</span><a class="self-link" href="#references"></a></h2>
   <h3 class="heading no-num no-ref settled" id="normative"><span class="content">Normative References</span><a class="self-link" href="#normative"></a></h3>
@@ -1093,19 +1130,23 @@ function parseHTML(markup) {
 {
 let dfnPanelData = {
 "attester①": {"dfnID":"attester\u2460","dfnText":"attester","external":false,"refSections":[],"url":"#attester\u2460"},
-"consumer①": {"dfnID":"consumer\u2460","dfnText":"consumer","external":false,"refSections":[{"refs":[{"id":"ref-for-consumer\u2460"}],"title":"4.6. Verifier"}],"url":"#consumer\u2460"},
+"consumer①": {"dfnID":"consumer\u2460","dfnText":"consumer","external":false,"refSections":[{"refs":[{"id":"ref-for-consumer\u2460"}],"title":"5.6. Verifier"}],"url":"#consumer\u2460"},
+"content-fragment①": {"dfnID":"content-fragment\u2460","dfnText":"content fragment","external":false,"refSections":[{"refs":[{"id":"ref-for-content-fragment\u2460"}],"title":"4.4. Fragment scheme"}],"url":"#content-fragment\u2460"},
+"content-value①": {"dfnID":"content-value\u2460","dfnText":"content value","external":false,"refSections":[{"refs":[{"id":"ref-for-content-value\u2460"}],"title":"4.1. Content"},{"refs":[{"id":"ref-for-content-value\u2460\u2460"}],"title":"4.3. Content fragment"}],"url":"#content-value\u2460"},
+"content①": {"dfnID":"content\u2460","dfnText":"content","external":false,"refSections":[{"refs":[{"id":"ref-for-content\u2460"}],"title":"4.2. Content value"}],"url":"#content\u2460"},
 "custodian①": {"dfnID":"custodian\u2460","dfnText":"custodian","external":false,"refSections":[{"refs":[{"id":"ref-for-custodian\u2460"}],"title":"1.2. Role and function"},{"refs":[{"id":"ref-for-custodian\u2460\u2460"}],"title":"3.2. DID resolution"}],"url":"#custodian\u2460"},
 "did-provider": {"dfnID":"did-provider","dfnText":"DID provider","external":false,"refSections":[{"refs":[{"id":"ref-for-did-provider"},{"id":"ref-for-did-provider\u2460"}],"title":"1.2. Role and function"},{"refs":[{"id":"ref-for-did-provider\u2461"}],"title":"3.1. Namespace resolution"}],"url":"#did-provider"},
 "did-resolution": {"dfnID":"did-resolution","dfnText":"DID resolution","external":false,"refSections":[{"refs":[{"id":"ref-for-did-resolution"},{"id":"ref-for-did-resolution\u2460"}],"title":"1.2. Role and function"}],"url":"#did-resolution"},
 "did-resolver": {"dfnID":"did-resolver","dfnText":"DID resolver","external":false,"refSections":[{"refs":[{"id":"ref-for-did-resolver"}],"title":"1.2. Role and function"}],"url":"#did-resolver"},
+"fragment-scheme①": {"dfnID":"fragment-scheme\u2460","dfnText":"fragment scheme","external":false,"refSections":[{"refs":[{"id":"ref-for-fragment-scheme\u2460"}],"title":"4.3. Content fragment"}],"url":"#fragment-scheme\u2460"},
 "namespace-provider": {"dfnID":"namespace-provider","dfnText":"namespace provider","external":false,"refSections":[{"refs":[{"id":"ref-for-namespace-provider"}],"title":"1.2. Role and function"}],"url":"#namespace-provider"},
 "namespace-resolution": {"dfnID":"namespace-resolution","dfnText":"namespace resolution","external":false,"refSections":[{"refs":[{"id":"ref-for-namespace-resolution"}],"title":"1.2. Role and function"},{"refs":[{"id":"ref-for-namespace-resolution\u2460"},{"id":"ref-for-namespace-resolution\u2461"}],"title":"3.1. Namespace resolution"}],"url":"#namespace-resolution"},
 "namespace-resolver": {"dfnID":"namespace-resolver","dfnText":"namespace resolver","external":false,"refSections":[{"refs":[{"id":"ref-for-namespace-resolver"}],"title":"1.2. Role and function"}],"url":"#namespace-resolver"},
 "namespace①": {"dfnID":"namespace\u2460","dfnText":"namespace","external":false,"refSections":[{"refs":[{"id":"ref-for-namespace\u2460"}],"title":"2.2. recordId"},{"refs":[{"id":"ref-for-namespace\u2460\u2460"},{"id":"ref-for-namespace\u2460\u2461"}],"title":"3.1. Namespace resolution"},{"refs":[{"id":"ref-for-namespace\u2460\u2462"}],"title":"3.2. DID resolution"}],"url":"#namespace\u2460"},
 "producer①": {"dfnID":"producer\u2460","dfnText":"producer","external":false,"refSections":[],"url":"#producer\u2460"},
 "record-id①": {"dfnID":"record-id\u2460","dfnText":"recordId","external":false,"refSections":[{"refs":[{"id":"ref-for-record-id\u2460"}],"title":"2.3. Namespace"}],"url":"#record-id\u2460"},
-"record①": {"dfnID":"record\u2460","dfnText":"Record","external":false,"refSections":[{"refs":[{"id":"ref-for-record\u2460"}],"title":"2.2. recordId"},{"refs":[{"id":"ref-for-record\u2460\u2460"}],"title":"4.1. Producer"},{"refs":[{"id":"ref-for-record\u2460\u2461"}],"title":"4.6. Verifier"}],"url":"#record\u2460"},
-"role": {"dfnID":"role","dfnText":"role","external":false,"refSections":[{"refs":[{"id":"ref-for-role"}],"title":"1.2. Role and function"},{"refs":[{"id":"ref-for-role\u2460"}],"title":"3.1. Namespace resolution"},{"refs":[{"id":"ref-for-role\u2461"},{"id":"ref-for-role\u2462"}],"title":"3.2. DID resolution"},{"refs":[{"id":"ref-for-role\u2463"}],"title":"4.1. Producer"},{"refs":[{"id":"ref-for-role\u2464"}],"title":"4.2. Custodian"},{"refs":[{"id":"ref-for-role\u2465"}],"title":"4.3. Consumer"},{"refs":[{"id":"ref-for-role\u2466"}],"title":"4.4. Source adapter"},{"refs":[{"id":"ref-for-role\u2467"}],"title":"4.5. Attester"},{"refs":[{"id":"ref-for-role\u2468"}],"title":"4.6. Verifier"}],"url":"#role"},
+"record①": {"dfnID":"record\u2460","dfnText":"Record","external":false,"refSections":[{"refs":[{"id":"ref-for-record\u2460"}],"title":"2.2. recordId"},{"refs":[{"id":"ref-for-record\u2460\u2460"}],"title":"5.1. Producer"},{"refs":[{"id":"ref-for-record\u2460\u2461"}],"title":"5.6. Verifier"}],"url":"#record\u2460"},
+"role": {"dfnID":"role","dfnText":"role","external":false,"refSections":[{"refs":[{"id":"ref-for-role"}],"title":"1.2. Role and function"},{"refs":[{"id":"ref-for-role\u2460"}],"title":"3.1. Namespace resolution"},{"refs":[{"id":"ref-for-role\u2461"},{"id":"ref-for-role\u2462"}],"title":"3.2. DID resolution"},{"refs":[{"id":"ref-for-role\u2463"}],"title":"5.1. Producer"},{"refs":[{"id":"ref-for-role\u2464"}],"title":"5.2. Custodian"},{"refs":[{"id":"ref-for-role\u2465"}],"title":"5.3. Consumer"},{"refs":[{"id":"ref-for-role\u2466"}],"title":"5.4. Source adapter"},{"refs":[{"id":"ref-for-role\u2467"}],"title":"5.5. Attester"},{"refs":[{"id":"ref-for-role\u2468"}],"title":"5.6. Verifier"}],"url":"#role"},
 "source-adapter①": {"dfnID":"source-adapter\u2460","dfnText":"source adapter","external":false,"refSections":[],"url":"#source-adapter\u2460"},
 "verifier①": {"dfnID":"verifier\u2460","dfnText":"verifier","external":false,"refSections":[],"url":"#verifier\u2460"},
 };
@@ -1401,10 +1442,14 @@ function genLinkingSyntaxes(dfn) {
 {
 let refsData = {
 "#consumer①": {"displayText":"consumer","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"consumer","type":"dfn","url":"#consumer\u2460"},
+"#content-fragment①": {"displayText":"content fragment","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"content fragment","type":"dfn","url":"#content-fragment\u2460"},
+"#content-value①": {"displayText":"content value","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"content value","type":"dfn","url":"#content-value\u2460"},
+"#content①": {"displayText":"content","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"content","type":"dfn","url":"#content\u2460"},
 "#custodian①": {"displayText":"custodian","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"custodian","type":"dfn","url":"#custodian\u2460"},
 "#did-provider": {"displayText":"did provider","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"did provider","type":"dfn","url":"#did-provider"},
 "#did-resolution": {"displayText":"did resolution","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"did resolution","type":"dfn","url":"#did-resolution"},
 "#did-resolver": {"displayText":"did resolver","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"did resolver","type":"dfn","url":"#did-resolver"},
+"#fragment-scheme①": {"displayText":"fragment scheme","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"fragment scheme","type":"dfn","url":"#fragment-scheme\u2460"},
 "#namespace-provider": {"displayText":"namespace provider","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"namespace provider","type":"dfn","url":"#namespace-provider"},
 "#namespace-resolution": {"displayText":"namespace resolution","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"namespace resolution","type":"dfn","url":"#namespace-resolution"},
 "#namespace-resolver": {"displayText":"namespace resolver","export":true,"for_":[],"level":"1","normative":true,"shortname":"rwt","spec":"rwt-1","status":"local","text":"namespace resolver","type":"dfn","url":"#namespace-resolver"},
