@@ -11,7 +11,7 @@ Abstract:
 Repository: recordweb/rwt
 Markup Shorthands: markdown yes, css no
 Version History: https://github.com/recordweb/rwt/commits/main/index.bs
-!Version: 0.0.1
+!Version: 0.0.2
 </pre>
 
 <div class="copyright">
